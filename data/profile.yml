@@ -1,0 +1,265 @@
+# Company profile, v1. Written before any assessment.
+#
+# FICTIONAL COMPANY. PORTFOLIO EXERCISE. NOT LEGAL ADVICE.
+# The company, its clients, its vendors and every fact below are invented.
+#
+# Facts (P-NNN) stand in for what interviews, contracts and walkthroughs would show at a real
+# company. Later files cite them. They say what happens, not whether it is right: no scores,
+# no gaps, no legal conclusions. "Nothing" and "nobody" are facts too.
+# The name appears in this file only. Other files say "the company".
+# Changes after this version go in the changelog at the end, with a date and a reason.
+
+meta:
+  version: "1"
+  date: 2026-12-29
+
+company:
+  name: "Karmilekha"
+  contact_domain: "karmilekha.example"   # .example is reserved and cannot be registered
+  name_status: "provisional"             # until the register searches below are done
+  name_meaning: "Coined from Indian-language words for worker (karmi) and written record (lekha)."
+  name_checks:
+    - {what: "Web searches, alone and with HR software, company and trademark terms", date: 2026-12-28, result: "No match. Nearest names: Karmika (Bengaluru), KarmiKare, Karmily (jewellery)."}
+    - {what: "Registry lookups, .com and .in", date: 2026-12-28, result: "Not registered."}
+    - {what: "DNS lookup, .eu", date: 2026-12-28, result: "No such domain. This does not prove it is unregistered."}
+    - {what: "GitHub users and repositories", date: 2026-12-28, result: "No match."}
+    - {what: "Indian company register (MCA), Indian trade marks, EUIPO", date: null, result: "Not checked. Needs a manual search."}
+  base: "Ahmedabad, Gujarat, India"
+  founded: 2018
+  staff: 60
+  teams:
+    - {name: "Engineering and product", staff: 24}
+    - {name: "Support and onboarding", staff: 12}
+    - {name: "Sales and marketing", staff: 8}
+    - {name: "Finance, HR and administration", staff: 6}
+    - {name: "Data and machine learning", staff: 4}
+    - {name: "Leadership (CEO, CTO, head of sales)", staff: 3}
+    - {name: "IT and security", staff: 2}
+    - {name: "Compliance", staff: 1}
+
+clients:   # 2026 figures. "both" counts clients that use the two modules.
+  - {group: "Netherlands", eu: true, clients: 15, hr: 12, recruitment: 10, both: 7, employees_on_file: 5600, applications: 31000}
+  - {group: "Ireland", eu: true, clients: 11, hr: 9, recruitment: 7, both: 5, employees_on_file: 3800, applications: 21000}
+  - {group: "India", eu: false, clients: 18, hr: 14, recruitment: 11, both: 7, employees_on_file: 6100, applications: 24000}
+
+facts:
+  # --- Company and market ---
+  - {id: P-001, area: company, text: "The company sells one web product with two modules: HR (employee records, leave, attendance) and Recruitment (job pages, applications, CV ranking). Clients subscribe to one or both."}
+  - {id: P-002, area: company, text: "Its only office is in Ahmedabad. It has no office, subsidiary, staff or agent in the EU, and has not appointed a representative there."}
+  - {id: P-003, area: company, text: "The website is in English. It shows prices in euro and rupees, names Dutch and Irish customers, and invites employers in both countries to book a demo. It does not address job seekers."}
+  - {id: P-004, area: company, text: "All EU clients are companies established in the Netherlands or Ireland. All Indian clients are companies established in India."}
+
+  # --- HR module ---
+  - {id: P-005, area: hr_module, text: "Clients load employee records: name, contact details, date of birth, national identifier, job, salary, bank account and emergency contact. Each client chooses which fields it uses."}
+  - {id: P-006, area: hr_module, text: "The leave feature has a 'sick leave' type, a free-text reason and an upload for a doctor's note. Clients can switch off the text and the upload. 7 of 21 EU HR clients have switched off both."}
+  - {id: P-007, area: hr_module, text: "The attendance feature records when an employee clocks in and out in the browser, with the IP address. It does not collect location or screenshots."}
+
+  # --- Recruitment module and CV ranking ---
+  - {id: P-008, area: recruitment, text: "Each client has its own job page under its own logo. Applicants upload a CV and contact details there. The page links to the client's privacy notice if the client has added one, and does not name the company."}
+  - {id: P-009, area: recruitment, text: "Applicants belong to the client they applied to. One client cannot see or search another client's applicants."}
+  - {id: P-010, area: cv_ranking, text: "CV ranking gives each application a score from 0 to 100 by comparing the CV text with the job description. The recruiter's list is sorted by this score by default and shows the matched keywords."}
+  - {id: P-011, area: cv_ranking, text: "A client can hide applications below a score it chooses. A recruiter can still open the hidden list. 9 of 17 EU recruitment clients and 5 of 11 Indian recruitment clients use this setting. In 2026, 64,000 of 76,000 applications were scored and 18,000 were hidden. The company does not know how often hidden applications are opened."}
+  - {id: P-012, area: cv_ranking, text: "The company designed the ranking, chose what it looks at and decides when to change it. Clients can switch ranking on or off per job. It is on by default."}
+  - {id: P-013, area: cv_ranking, text: "An earlier version of the ranking model was tuned between March and September 2025 on about 38,000 CVs, with the hiring outcome, from 17 clients in all three countries."}
+  - {id: P-014, area: cv_ranking, text: "Tuning on client CVs stopped in October 2025. The current version, in use since February 2026, was built separately from synthetic CVs written by the team. The earlier version ran until then."}
+  - {id: P-015, area: cv_ranking, text: "No client contract mentions tuning or any other use of CVs to improve the product. Clients and applicants were not told."}
+  - {id: P-040, area: cv_ranking, text: "For the tuning, the data team copied the CVs from both production regions to a workspace in the India region (SYS-08). The 4 people in the team had access. Whether the copy and the earlier model were deleted is not recorded."}
+  - {id: P-041, area: cv_ranking, text: "The job pages do not say that CVs are scored, and offer no way to ask for a person to look again. What a client tells its applicants is not known."}
+  - {id: P-016, area: cv_ranking, text: "The company has not tested whether scores differ by gender, age, nationality or gaps in employment. The model does not receive photos or dates of birth as fields, but CV text can contain both."}
+
+  # --- Hosting and access ---
+  - {id: P-017, area: hosting, text: "The production databases and files of EU clients are in Germany and those of Indian clients in Mumbai, both with the same hosting provider (V-01). Backups stay in the same region and are kept for 35 days."}
+  - {id: P-018, area: access, text: "9 engineers and all 12 support staff can open production data of EU and Indian clients from Ahmedabad, through a VPN with a second factor. Support uses a 'view as client' function. Its use is logged but nobody reviews the log."}
+  - {id: P-042, area: access, text: "Staff open client data to work on a client's ticket or on an error. The system does not ask for a ticket number or reason."}
+  - {id: P-043, area: access, text: "The company has never received a request for client data from an Indian authority. It has no procedure for one."}
+  - {id: P-019, area: security, text: "Databases, files and backups are encrypted at rest and traffic is encrypted. The keys are held in the hosting provider's key service and managed by the company."}
+  - {id: P-020, area: security, text: "Access and application logs are kept for 90 days in the region of the data they concern. Error reports from both regions go to V-07, and can include a user's name, email and page address."}
+  - {id: P-021, area: security, text: "Staff access is reviewed when someone leaves. There is no regular review. An outside firm tested the web application in May 2026 and its high-rated findings were fixed. The company holds no security or privacy certificate."}
+
+  # --- Contracts ---
+  - {id: P-022, area: contracts, text: "19 of 26 EU clients signed the company's data processing agreement with the EU's 2021 transfer clauses, controller to processor, attached. 4 signed the client's own agreement, with the same clauses. The 3 oldest clients have only the terms of service."}
+  - {id: P-023, area: contracts, text: "No assessment of Indian law and practice is attached to the transfer clauses or on file."}
+  - {id: P-024, area: contracts, text: "The company's agreement promises to report a personal data breach without undue delay. The 4 client agreements say within 24 hours."}
+  - {id: P-025, area: contracts, text: "Indian clients signed the terms of service, which contain a confidentiality clause and nothing else about personal data."}
+  - {id: P-026, area: contracts, text: "The agreements let the company use sub-processors listed on a web page, with 30 days' notice of changes. The page was last updated in March 2025 and lists V-01 to V-03."}
+
+  # --- Keeping and deleting ---
+  - {id: P-027, area: retention, text: "When a client leaves, its production data is deleted within 90 days of the contract end. This is done by hand from a checklist that covers databases and files."}
+  - {id: P-028, area: retention, text: "Clients can set how long applications are kept. There is no default, so nothing is deleted unless the client sets a period. 8 of 17 EU recruitment clients and 1 of 11 Indian recruitment clients have."}
+  - {id: P-029, area: retention, text: "Support tickets, sales leads and records of former staff have no end date. Unsuccessful applications to the company itself are deleted from the mailbox after 12 months."}
+
+  # --- Requests, notices, incidents ---
+  - {id: P-030, area: requests, text: "People's requests about their data arrive by email to support. Requests from clients' employees or applicants are forwarded to the client. Nobody counts them or tracks dates."}
+  - {id: P-031, area: notices, text: "The website privacy notice dates from 2022. It covers website visitors only. Staff, applicants to the company and support contacts have no notice."}
+  - {id: P-032, area: notices, text: "The demo form says 'by submitting you agree to receive updates'. There is no separate choice. Marketing emails have an unsubscribe link that works."}
+  - {id: P-033, area: notices, text: "The website sets an analytics cookie and a marketing cookie of V-04 when a page opens, before the visitor chooses anything."}
+  - {id: P-034, area: incidents, text: "There is no written breach plan and no incident register. Nobody has been named as contact point for CERT-In."}
+
+  # --- Governance ---
+  - {id: P-035, area: governance, text: "The compliance manager, hired in 2025, handles contracts and client questionnaires and reports to the CEO. There is no data protection officer and no written privacy responsibility for anyone else."}
+  - {id: P-036, area: governance, text: "The company has no record of processing, no impact assessment, no vendor assessment and no privacy training."}
+  - {id: P-037, area: governance, text: "The Indian government has not notified the company as a Significant Data Fiduciary."}
+
+  # --- The company's own people ---
+  - {id: P-038, area: own_staff, text: "Records of the company's 60 staff and about 70 former staff sit in its own HR module, Indian region: contact, PAN, bank account, salary, reviews, leave and doctor's notes. Payroll data goes to V-06 every month."}
+  - {id: P-039, area: own_staff, text: "All staff and all applicants to the company are in India. Applications to the company arrive by email. They do not go through its product, V-02 or CV ranking."}
+
+systems:
+  - {id: SYS-01, name: "Production, EU region", location: "Germany", holds: "HR and recruitment data of EU clients", vendor: V-01}
+  - {id: SYS-02, name: "Production, India region", location: "Mumbai", holds: "HR and recruitment data of Indian clients; the company's own staff", vendor: V-01}
+  - {id: SYS-03, name: "CV ranking service", location: "Same region as the client's data", holds: "CV text, job description, score", vendor: V-01}
+  - {id: SYS-04, name: "Support desk", location: "United States", holds: "Tickets, screenshots and files sent by clients", vendor: V-03}
+  - {id: SYS-05, name: "Sales and marketing system", location: "Ireland", holds: "Leads, client contacts, email history, website visits", vendor: V-04}
+  - {id: SYS-06, name: "Office suite", location: "India and Singapore", holds: "Email, documents, spreadsheets, applications to the company", vendor: V-05}
+  - {id: SYS-07, name: "Error monitoring", location: "United States", holds: "Error reports, which can include a user's name, email and page address", vendor: V-07}
+  - {id: SYS-08, name: "Model tuning workspace (used March to September 2025)", location: "Mumbai", holds: "Copies of about 38,000 CVs with hiring outcomes, and the earlier model; current contents not recorded", vendor: V-01}
+
+# Invented companies, described by service only. Each has the same fields. "silent" means the
+# contract says nothing about the point.
+vendors:
+  - id: V-01
+    service: "Cloud hosting"
+    based: "United States"
+    processes_in: "Germany, India"
+    receives: "All production data"
+    contract: "Provider's standard data processing agreement, accepted online"
+    subprocessors: "Public list, 30 days' notice"
+    breach_notice: "Without undue delay"
+    deletion: "Within 90 days of the contract end"
+    security_evidence: "ISO/IEC 27001 and SOC 2 reports from 2026, covering the service used"
+    other: "Its support staff need the company's approval to open data."
+  - id: V-02
+    service: "CV reading: turns an uploaded CV into text and fields"
+    based: "United States"
+    processes_in: "United States"
+    receives: "Every CV uploaded by applicants of all clients"
+    contract: "Data processing agreement signed in 2023, with transfer clauses"
+    subprocessors: "List sent on request, no notice of changes"
+    breach_notice: "Within 72 hours"
+    deletion: "Within 30 days of the contract end"
+    security_evidence: "Its own answers to a questionnaire from 2023"
+    other: "The agreement lets it keep files for up to 30 days 'for service quality'."
+  - id: V-03
+    service: "Support desk"
+    based: "United States"
+    processes_in: "United States"
+    receives: "Tickets, screenshots and files, some showing client employees or applicants"
+    contract: "Provider's standard data processing agreement, accepted online, with transfer clauses"
+    subprocessors: "Public list, 14 days' notice"
+    breach_notice: "Without undue delay"
+    deletion: "Within 60 days of the contract end"
+    security_evidence: "SOC 2 report from 2026, covering the service used"
+    other: "Tickets stay until the company deletes them."
+  - id: V-04
+    service: "Sales and marketing system, with website cookies"
+    based: "United States"
+    processes_in: "Ireland"
+    receives: "Leads, client contacts, website visits"
+    contract: "Provider's standard data processing agreement, accepted online"
+    subprocessors: "Public list, 30 days' notice"
+    breach_notice: "Without undue delay"
+    deletion: "Within 90 days of the contract end"
+    security_evidence: "SOC 2 report from 2025, covering the service used"
+    other: "Its terms let it use website visit data for its own product statistics."
+  - id: V-05
+    service: "Office suite"
+    based: "United States"
+    processes_in: "India, Singapore"
+    receives: "Email and documents"
+    contract: "Provider's standard data processing agreement, accepted online"
+    subprocessors: "Public list, 30 days' notice"
+    breach_notice: "Without undue delay"
+    deletion: "Within 180 days of the contract end"
+    security_evidence: "ISO/IEC 27001 and SOC 2 reports from 2026, covering the service used"
+    other: ""
+  - id: V-06
+    service: "Payroll bureau"
+    based: "Ahmedabad"
+    processes_in: "India"
+    receives: "Pay, PAN, bank account and leave days of the company's own staff"
+    contract: "Engagement letter with a confidentiality sentence"
+    subprocessors: "silent"
+    breach_notice: "silent"
+    deletion: "silent"
+    security_evidence: "None requested"
+    other: "The data goes by email as a password-protected spreadsheet."
+  - id: V-07
+    service: "Error monitoring"
+    based: "United States"
+    processes_in: "United States"
+    receives: "Error reports from both production regions"
+    contract: "Provider's terms of service, accepted online by an engineer in 2024. The company holds no data processing agreement with it."
+    subprocessors: "silent"
+    breach_notice: "silent"
+    deletion: "Error reports are deleted after 90 days"
+    security_evidence: "None requested"
+    other: ""
+
+parties:   # outside parties in the flows
+  - {id: X-01, name: "Client employers and their users"}
+  - {id: X-02, name: "Applicants to clients"}
+  - {id: X-03, name: "Website visitors and leads"}
+  - {id: X-04, name: "The company's own staff"}
+  - {id: X-05, name: "Applicants to the company"}
+  - {id: X-06, name: "Engineers and support staff in Ahmedabad, as users of client data"}
+
+flows:
+  - {id: DF-01, from: [X-01], to: [SYS-01, SYS-02], data: "Employee records, leave, attendance, each to the client's region"}
+  - {id: DF-02, from: [X-02], to: [SYS-01, SYS-02], data: "CV, contact details, answers, each to the client's region"}
+  - {id: DF-03, from: [SYS-01, SYS-02], to: [V-02], data: "Uploaded CV; text and fields come back"}
+  - {id: DF-04, from: [SYS-01, SYS-02], to: [SYS-03], data: "CV text and job description; score comes back"}
+  - {id: DF-05, from: [SYS-01, SYS-02], to: [SYS-08], data: "CVs and hiring outcomes, March to September 2025"}
+  - {id: DF-06, from: [SYS-01, SYS-02], to: [X-06], data: "Remote viewing of client data"}
+  - {id: DF-07, from: [X-01], to: [SYS-04], data: "Tickets, screenshots, files"}
+  - {id: DF-08, from: [SYS-01, SYS-02], to: [SYS-07], data: "Error reports"}
+  - {id: DF-09, from: [X-03], to: [SYS-05], data: "Demo form, cookies, visits"}
+  - {id: DF-10, from: [X-04], to: [SYS-02], data: "Own staff records, leave, doctor's notes"}
+  - {id: DF-11, from: [SYS-02], to: [SYS-06], data: "Monthly payroll spreadsheet"}
+  - {id: DF-12, from: [SYS-06], to: [V-06], data: "Payroll spreadsheet by email"}
+  - {id: DF-13, from: [X-05], to: [SYS-06], data: "Applications to the company by email"}
+  - {id: DF-14, from: [X-01, X-02, X-03, X-04], to: [SYS-06], data: "Requests about personal data by email"}
+
+# Working roles. A starting point with the reason, to be tested per activity in the records of
+# processing. "open" means the facts are recorded and the role is not decided here.
+# Role words: controller also stands for Data Fiduciary, processor for Data Processor.
+activities:
+  - {id: A-01, name: "Client employee records and attendance", role: processor, reason: "The client decides whose data is loaded, which fields are used and why. The company runs the software for it.", facts: [P-005, P-007]}
+  - {id: A-02, name: "Client leave and sickness records", role: processor, reason: "The client decides whether reasons and doctor's notes are collected.", facts: [P-006]}
+  - {id: A-03, name: "Job pages and applications for clients", role: processor, reason: "The client collects applications for its own vacancies, and they are not shared between clients.", facts: [P-008, P-009]}
+  - {id: A-04, name: "CV ranking for clients", role: open, reason: "See Q-02.", facts: [P-010, P-011, P-012, P-013, P-014, P-015, P-016, P-041]}
+  - {id: A-05, name: "Tuning the earlier ranking model on client CVs (ended October 2025)", role: open, reason: "See Q-02.", facts: [P-013, P-014, P-015, P-040]}
+  - {id: A-06, name: "Support work on client data", role: processor, reason: "Staff open client data to solve a client's ticket or an error in its service. Whether every access fits that is to be tested.", facts: [P-018, P-029, P-042]}
+  - {id: A-07, name: "Contact details of client staff who use support or sign contracts", role: controller, reason: "The company decides to keep these to run its own client relations.", facts: [P-029, P-031]}
+  - {id: A-08, name: "Own staff: employment, payroll, leave", role: controller, reason: "The company is the employer.", facts: [P-029, P-031, P-038]}
+  - {id: A-09, name: "Own hiring", role: controller, reason: "The company hires for itself.", facts: [P-029, P-031, P-039]}
+  - {id: A-10, name: "Sales leads and marketing email", role: controller, reason: "The company decides whom to contact and why.", facts: [P-003, P-029, P-031, P-032]}
+  - {id: A-11, name: "Website analytics and marketing cookies", role: controller, reason: "The company chose the cookies. Whether V-04 is a controller too, for its own statistics, is to be tested.", facts: [P-033]}
+  - {id: A-12, name: "Access logs and error reports", role: controller, reason: "The company decides what to log to keep its service safe and working. The part that shows client data is to be tested.", facts: [P-018, P-020]}
+
+open_questions:
+  - id: Q-01
+    question: "Does GDPR Art. 3 bind the company directly for its work for EU clients?"
+    activities: [A-01, A-02, A-03, A-04, A-05, A-06]
+    claims: [L-09, L-10, L-11, L-12, L-13, L-15]
+    facts: [P-002, P-003, P-004, P-007, P-008, P-010]
+    branches:
+      - {if: "Not directly", then: "The clients are bound and pass duties on by contract. The 2021 transfer clauses can be used. No EU representative is needed for that activity."}
+      - {if: "Directly, through Art. 3(2)", then: "The GDPR duties of the company's role apply by law. The 2021 transfer clauses are not meant for this case. An EU representative is needed unless Art. 27(2) applies."}
+    handling: "Tested per activity, because the answer can differ between them. Both branches are carried through the assessment. Counsel to confirm."
+  - id: Q-02
+    question: "In what role does the company act for CV ranking (A-04) and for the past tuning (A-05)?"
+    activities: [A-04, A-05]
+    claims: [L-14, L-20]
+    facts: [P-010, P-011, P-012, P-013, P-014, P-015, P-040]
+    handling: "Facts only in this version. No conclusion is drawn here."
+  - id: Q-03
+    question: "Does GDPR Art. 3 bind the company for what it does for itself with people in the EU: client contacts, sales leads and website visitors?"
+    activities: [A-07, A-10, A-11]
+    claims: [L-09, L-13, L-17]
+    facts: [P-002, P-003, P-032, P-033]
+    branches:
+      - {if: "Not bound", then: "The GDPR does not apply to that activity. Only Indian law is left to consider."}
+      - {if: "Bound, through offering services (Art. 3(2)(a)) or monitoring (Art. 3(2)(b))", then: "The company has a controller's full duties for it, and needs an EU representative unless Art. 27(2) applies."}
+    handling: "Tested per activity. An open point is whether offering software to a company counts as offering a service to the person who answers for it. Counsel to confirm."
+
+changelog: []

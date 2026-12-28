@@ -48,10 +48,32 @@ sources:
     official: true
     read: sections
   - id: S-OJ-DAILY
-    title: "Official Journal L series daily view, 16 to 28 December 2026 (working days)"
+    title: "Official Journal L series daily view, 16 to 29 December 2026 (working days)"
     url: "https://eur-lex.europa.eu/oj/daily-view/L-series/default.html?ojDate=28122026"
     official: true
     read: page
+  - id: S-CELLAR
+    title: "Publications Office SPARQL endpoint, query for EU acts dated 16 December 2026"
+    url: "https://publications.europa.eu/webapi/rdf/sparql"
+    official: true
+    read: page
+  - id: S-EPRIV
+    title: "Directive 2002/58/EC (ePrivacy), consolidated 19 December 2009"
+    url: "http://publications.europa.eu/resource/celex/02002L0058-20091219"
+    official: true
+    read: sections
+  - id: S-AP-DPIA
+    title: "Dutch authority (AP), list of processing that needs a DPIA, Staatscourant 2019, 64418"
+    url: "https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.html"
+    official: true
+    read: not_read
+    note: "In Dutch. To be read for the screening in Phase 3."
+  - id: S-DPC-DPIA
+    title: "Irish authority (DPC), page on impact assessments"
+    url: "https://www.dataprotection.ie/en/organisations/know-your-obligations/data-protection-impact-assessments"
+    official: true
+    read: not_read
+    note: "The authority's own list still has to be located."
   - id: S-AIACT
     title: "Regulation (EU) 2024/1689 (AI Act), text as first published"
     url: "http://publications.europa.eu/resource/celex/32024R1689"
@@ -228,11 +250,12 @@ claims:
     status: verified
     note: "Recital 12: special category data needed for employment law duties is not, as such, a reason to keep a record."
   - id: L-08
-    claim: "The Omnibus IV regulation is not yet in force. It enters into force on the twentieth day after publication in the Official Journal, and no publication had been found by 2026-12-28."
+    claim: "The Omnibus IV regulation is not yet in force. It enters into force on the twentieth day after publication in the Official Journal, and no publication had been found by 2026-12-29."
     citation: "PE-CONS 49/26, Art. 8"
-    sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY]
+    sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY, S-CELLAR]
+    checked: 2026-12-29
     status: unverified
-    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue). The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
+    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue, and the one for 29 December the 28 December issue). On 2026-12-29 the file was unchanged, and a Publications Office query for acts dated 16 December did not show it. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
 
   # --- Scope and roles ---
   - id: L-09
@@ -266,7 +289,24 @@ claims:
     citation: "EDPB Guidelines 07/2020, examples 'Headhunters' and 'Payroll administration'"
     sources: [S-EDPB-0720]
     status: verified
-    note: "Central to the CV-ranking role question: the company stays a processor only if it does not reuse one client's CVs for others or for its own purposes, such as training its model."
+    note: "Relevant to Q-02 in the profile, which stays open."
+
+  # --- Cookies ---
+  - id: L-46
+    claim: "Storing or reading information on a user's device needs consent after clear information, unless it is only for transmission or strictly necessary for a service the user asked for."
+    citation: "Directive 2002/58/EC, Art. 5(3)"
+    sources: [S-EPRIV]
+    checked: 2026-12-29
+    status: verified
+    note: "Applied through national law. Whether the Dutch and Irish rules reach a website run from India was not checked."
+
+  # --- Prior consultation ---
+  - id: L-45
+    claim: "The controller must consult the supervisory authority before processing if the impact assessment shows a high risk that it has not mitigated."
+    citation: "GDPR Art. 36(1)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
 
   # --- Transfers ---
   - id: L-15
@@ -304,7 +344,7 @@ claims:
     citation: "GDPR Art. 35(1), 35(3)(a), 28(3)(f)"
     sources: [S-GDPR]
     status: verified
-    note: "For client recruitment the formal DPIA duty therefore sits with each EU client. The company's own assessment has to say in what capacity it is written."
+    note: "For client recruitment the duty falls on whoever is the controller, see Q-02 in the profile. The assessment has to say in what capacity it is written."
   - id: L-21
     claim: "Meeting two of the nine WP 248 criteria will in most cases mean a DPIA is required."
     citation: "WP 248 rev.01, section III.B"
@@ -321,7 +361,7 @@ claims:
     citation: "EDPB news, 14 April 2026; consultation closed 9 June 2026"
     sources: [S-EDPB-DPIA]
     status: unverified
-    note: "The consultation is verified. The absence of a final version rests on a search. National authority DPIA lists (Art. 35(4)) were not checked: they depend on which member states the clients are in, fixed in Phase 1."
+    note: "The consultation is verified. The absence of a final version rests on a search. The Dutch and Irish authorities' own lists (Art. 35(4)) have not been read yet: S-AP-DPIA, S-DPC-DPIA."
   - id: L-24
     claim: "AI systems meant to filter job applications or evaluate candidates are listed as high-risk. The exceptions for minor tasks never apply where the system profiles people."
     citation: "AI Act Art. 6(2), 6(3), Annex III point 4(a)"
@@ -471,26 +511,3 @@ similar_projects:
   - repo: "mukul975/Privacy-Data-Protection-Skills"
     url: "https://github.com/mukul975/Privacy-Data-Protection-Skills"
     what: "Privacy procedures written for AI agents, including the DPDP Act. Apache-2.0."
-
-company_name:
-  proposed: "Karmilekha"
-  meaning: "Coined from Indian-language words for worker (karmi) and written record (lekha)."
-  checked: 2026-12-28
-  checks:
-    - what: "Web searches for the name, alone and with HR software, company and trademark terms"
-      result: "No match. Nearest names: Karmika (Bengaluru), KarmiKare, Karmily (jewellery)."
-    - what: "Registry lookups for karmilekha.com and karmilekha.in"
-      result: "Not registered (404 from both registries)."
-    - what: "DNS lookup for karmilekha.eu"
-      result: "No such domain. This does not prove it is unregistered."
-    - what: "GitHub users and repositories"
-      result: "No match."
-    - what: "Company register (MCA), Indian trade mark register, EUIPO"
-      result: "Not checked. These need a manual search."
-  status: unverified
-  rejected:
-    - name: "Rozvanta"
-      reason: "Rozvanta Gold is a medicine sold in India."
-    - name: "Karmivanta"
-      reason: "No match found, but the ending repeats the name of Vanta, a real compliance software company."
-  contact_domain: "karmilekha.example (reserved for documentation, cannot be registered)"
