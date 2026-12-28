@@ -1,0 +1,477 @@
+# Sources and legal claims register.
+# Fictional company, portfolio exercise, not legal advice.
+#
+# sources: every document relied on. official: true means the publisher is the
+#   body that made the law or guidance (or its official gazette).
+#   read: full_text_searched | sections | page | excerpt | not_read
+# claims: one legal point each. status:
+#   verified    the text was read in an official source on the check date
+#   unverified  not confirmed in an official source, or rests on an absence of search hits
+#   open        the text was read, but how it applies is a question for counsel
+# All dates are YYYY-MM-DD. "checked" is the date the text was read.
+
+checked_default: 2026-12-28
+
+sources:
+  # --- European Union ---
+  - id: S-GDPR
+    title: "Regulation (EU) 2016/679 (GDPR), consolidated text on EUR-Lex"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    official: true
+    read: sections
+  - id: S-OEIL-360
+    title: "European Parliament Legislative Observatory, procedure 2025/0360(COD) (Digital Omnibus: data, privacy, cyber)"
+    url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)"
+    official: true
+    read: page
+  - id: S-COUNCIL-PR
+    title: "Council press release, 21 October 2026, position on the Digital Omnibus"
+    url: "https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/"
+    official: true
+    read: excerpt
+    note: "Seen through a search tool's summary only. The mandate text (ST 14756/26) could not be opened: every download was cut off."
+  - id: S-OEIL-130
+    title: "European Parliament Legislative Observatory, procedure 2025/0130(COD) (Omnibus IV regulation)"
+    url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130(COD)"
+    official: true
+    read: page
+  - id: S-EURLEX-130
+    title: "EUR-Lex procedure page 2025/130"
+    url: "https://eur-lex.europa.eu/procedure/EN/2025_130"
+    official: true
+    read: page
+  - id: S-PECONS49
+    title: "PE-CONS 49/26, final text of the Omnibus IV regulation, 2 December 2026"
+    url: "https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf"
+    official: true
+    read: sections
+  - id: S-OJ-DAILY
+    title: "Official Journal L series daily view, 16 to 28 December 2026 (working days)"
+    url: "https://eur-lex.europa.eu/oj/daily-view/L-series/default.html?ojDate=28122026"
+    official: true
+    read: page
+  - id: S-AIACT
+    title: "Regulation (EU) 2024/1689 (AI Act), text as first published"
+    url: "http://publications.europa.eu/resource/celex/32024R1689"
+    official: true
+    read: sections
+    note: "A consolidated version dated 2026-07-27 exists on EUR-Lex. Use it for any later AI Act reference."
+  - id: S-AI1744
+    title: "Regulation (EU) 2026/1744 amending the AI Act, OJ L, 24 July 2026"
+    url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+    official: true
+    read: sections
+  - id: S-SCC914
+    title: "Commission Implementing Decision (EU) 2021/914, standard contractual clauses for transfers"
+    url: "http://publications.europa.eu/resource/celex/32021D0914"
+    official: true
+    read: sections
+  - id: S-SCCQA
+    title: "European Commission, questions and answers on the standard contractual clauses"
+    url: "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/new-standard-contractual-clauses-questions-and-answers-overview_en"
+    official: true
+    read: sections
+  - id: S-ADEQ
+    title: "European Commission, list of adequacy decisions"
+    url: "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en"
+    official: true
+    read: page
+  - id: S-EDPB-ART3
+    title: "EDPB Guidelines 3/2018 on territorial scope (Article 3), after consultation"
+    url: "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf"
+    official: true
+    read: sections
+  - id: S-EDPB-0720
+    title: "EDPB Guidelines 07/2020 on controller and processor"
+    url: "https://www.edpb.europa.eu/system/files/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf"
+    official: true
+    read: sections
+  - id: S-EDPB-0521
+    title: "EDPB Guidelines 05/2021 on the interplay between Article 3 and Chapter V, version 2"
+    url: "https://www.edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf"
+    official: true
+    read: sections
+  - id: S-EDPB-0922
+    title: "EDPB Guidelines 9/2022 on personal data breach notification, version 2.0"
+    url: "https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf"
+    official: true
+    read: sections
+  - id: S-EDPB-0120
+    title: "EDPB Recommendations 01/2020 on supplementary measures for transfers, version 2.0"
+    url: "https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf"
+    official: true
+    read: not_read
+    note: "Downloaded, to be read for the transfer impact assessment in Phase 3."
+  - id: S-WP248
+    title: "Article 29 Working Party guidelines on DPIA, WP 248 rev.01"
+    url: "https://ec.europa.eu/newsroom/article29/items/611236"
+    official: true
+    read: sections
+  - id: S-EDPB-DPIA
+    title: "EDPB news, 14 April 2026: DPIA template adopted for consultation"
+    url: "https://www.edpb.europa.eu/news/news/2026/enhancing-compliance-and-consistency-edpb-adopts-dpia-template_en"
+    official: true
+    read: page
+  - id: S-SCHUFA
+    title: "Court of Justice, C-634/21 SCHUFA Holding (Scoring), 7 December 2023"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62021CJ0634"
+    official: true
+    read: sections
+
+  # --- India ---
+  - id: S-DPDPA
+    title: "Digital Personal Data Protection Act, 2023 (22 of 2023), MeitY copy of the Gazette"
+    url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    official: true
+    read: sections
+  - id: S-COMM
+    title: "G.S.R. 843(E), 13 November 2025, commencement of the DPDP Act"
+    url: "https://egazette.gov.in/WriteReadData/2025/267647.pdf"
+    official: true
+    read: full_text_searched
+  - id: S-RULES
+    title: "G.S.R. 846(E), 13 November 2025, DPDP Rules 2025, MeitY copy of the Gazette"
+    url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    official: true
+    read: sections
+  - id: S-CORR
+    title: "G.S.R. 892(E), 10 December 2025, corrigenda to the DPDP Rules"
+    url: "https://egazette.gov.in/WriteReadData/2025/268455.pdf"
+    official: true
+    read: full_text_searched
+  - id: S-ROD
+    title: "S.O. 5458(E), DPDP (Removal of Difficulties) Order, 2026, Gazette of 6 October 2026"
+    url: "https://egazette.gov.in/WriteReadData/2026/276885.pdf"
+    official: true
+    read: full_text_searched
+  - id: S-CERTIN
+    title: "CERT-In Directions of 28 April 2022 under section 70B(6) of the IT Act, 2000"
+    url: "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+    official: true
+    read: full_text_searched
+  - id: S-CERTFAQ
+    title: "CERT-In FAQs on the 2022 Directions, May 2022"
+    url: "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf"
+    official: true
+    read: sections
+
+  # --- Standard ---
+  - id: S-ISO
+    title: "ISO page for ISO/IEC 27701:2025, edition 2, October 2025"
+    url: "https://www.iso.org/standard/27701"
+    official: true
+    read: page
+  - id: S-ISO-TOC
+    title: "Publisher preview of ISO/IEC 27701:2025 (contents, foreword, introduction, clauses 1 to 3)"
+    url: "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27701%7Bed2.0%7Den.pdf"
+    official: false
+    read: sections
+    note: "An authorised reseller's free preview of the standard's own pages."
+
+  # --- Reused work ---
+  - id: S-GRC
+    title: "dragonday3/iso27001-dpdp-assessment, data/dpdp.yml and research notes"
+    url: "https://github.com/dragonday3/iso27001-dpdp-assessment/blob/0bd24a501edf62925af9916e936f32a370edde48/data/dpdp.yml"
+    official: false
+    read: sections
+    note: "Same repository owner. Pinned to the v1.0.0 commit. Its DPDP duties were checked against the Gazette on 2026-11-29. Written content is CC BY 4.0."
+
+claims:
+  # --- GDPR: what is in force ---
+  - id: L-01
+    claim: "A controller must notify the supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware of a breach, unless the breach is unlikely to result in a risk. A processor must notify its controller without undue delay; the 72 hours are not the processor's."
+    citation: "GDPR Art. 33(1), 33(2)"
+    sources: [S-GDPR]
+    status: verified
+  - id: L-02
+    claim: "A controller is aware when it is reasonably certain that a security incident has compromised personal data. Where a processor is involved, the controller is in principle aware once the processor has informed it."
+    citation: "EDPB Guidelines 9/2022, section II.A"
+    sources: [S-EDPB-0922]
+    status: verified
+  - id: L-03
+    claim: "The Digital Omnibus changes to the GDPR are a proposal, not law. Parliament's file shows 'Awaiting committee decision'."
+    citation: "2025/0360(COD), COM(2025) 837"
+    sources: [S-OEIL-360]
+    status: verified
+    note: "Not law as of 2026-12-28. Recheck before release."
+  - id: L-04
+    claim: "The Council agreed its negotiating position on the Digital Omnibus on 21 October 2026, including support for a longer breach notification deadline. Talks with Parliament have not started."
+    citation: "Council press release, 21 October 2026"
+    sources: [S-COUNCIL-PR]
+    status: unverified
+    note: "Only a search summary of the official page was read, not the page or the mandate. Not needed for any assessment: use as background only."
+
+  # --- Records of processing and Omnibus IV ---
+  - id: L-05
+    claim: "Today, an organisation with fewer than 250 staff is still bound to keep records if its processing is likely to result in a risk, is not occasional, or includes special category data."
+    citation: "GDPR Art. 30(5)"
+    sources: [S-GDPR]
+    status: verified
+    note: "An HR software company of about 60 staff processes regularly and holds sick-leave data, so the exemption does not help it for processing the GDPR covers."
+  - id: L-06
+    claim: "The Omnibus IV regulation has been adopted (Parliament 24 November 2026, Council 11 December 2026) and signed (16 December 2026)."
+    citation: "2025/0130(COD)"
+    sources: [S-OEIL-130, S-EURLEX-130]
+    status: verified
+    note: "This is further along than the project brief, which had it as provisionally agreed."
+  - id: L-07
+    claim: "It replaces Art. 30(5): below 1,000 staff, records are required only for a specific activity that is likely to result in a high risk (Art. 35), or that is a core activity requiring a DPO under Art. 37(1)(b) or (c)."
+    citation: "PE-CONS 49/26, Art. 1(2) and recitals 10 to 13"
+    sources: [S-PECONS49]
+    status: verified
+    note: "Recital 12: special category data needed for employment law duties is not, as such, a reason to keep a record."
+  - id: L-08
+    claim: "The Omnibus IV regulation is not yet in force. It enters into force on the twentieth day after publication in the Official Journal, and no publication had been found by 2026-12-28."
+    citation: "PE-CONS 49/26, Art. 8"
+    sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY]
+    status: unverified
+    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
+
+  # --- Scope and roles ---
+  - id: L-09
+    claim: "Art. 3 has separate routes: an establishment in the EU (3(1)); offering goods or services to people in the EU (3(2)(a)); monitoring behaviour in the EU (3(2)(b)). Each processing activity is tested separately."
+    citation: "GDPR Art. 3; EDPB Guidelines 3/2018, sections 1 and 2"
+    sources: [S-GDPR, S-EDPB-ART3]
+    status: verified
+  - id: L-10
+    claim: "A processor outside the EU is not brought under the GDPR merely because an EU-established controller uses it. The controller must bind it by an Art. 28 contract, so it becomes subject to some duties indirectly, and Chapter V may apply."
+    citation: "EDPB Guidelines 3/2018, section 1(d)(i)"
+    sources: [S-EDPB-ART3]
+    status: verified
+  - id: L-11
+    claim: "A processor outside the EU is directly subject to the GDPR where its processing is related to its controller's targeting of people in the EU (offering goods or services, or monitoring)."
+    citation: "EDPB Guidelines 3/2018, section 2(d)"
+    sources: [S-EDPB-ART3]
+    status: verified
+  - id: L-12
+    claim: "Whether CV ranking or attendance tracking for EU clients counts as monitoring behaviour under Art. 3(2)(b), which would bind the company directly."
+    citation: "GDPR Art. 3(2)(b); EDPB Guidelines 3/2018, section 2"
+    sources: [S-GDPR, S-EDPB-ART3]
+    status: open
+    note: "The answer changes three things: direct processor duties, the need for an EU representative (Art. 27), and whether the 2021 transfer clauses can be used (L-15). Counsel to confirm."
+  - id: L-13
+    claim: "Where Art. 3(2) applies, a controller or processor outside the EU must appoint a representative in the EU, unless its processing is occasional, involves no large-scale special category data and is unlikely to result in a risk."
+    citation: "GDPR Art. 27(1), 27(2)"
+    sources: [S-GDPR]
+    status: verified
+  - id: L-14
+    claim: "A recruiter that matches a client's CVs with its own CV database can be a joint controller for the matching. A payroll provider that only follows the employer's instructions is a processor."
+    citation: "EDPB Guidelines 07/2020, examples 'Headhunters' and 'Payroll administration'"
+    sources: [S-EDPB-0720]
+    status: verified
+    note: "Central to the CV-ranking role question: the company stays a processor only if it does not reuse one client's CVs for others or for its own purposes, such as training its model."
+
+  # --- Transfers ---
+  - id: L-15
+    claim: "The 2021 standard contractual clauses may be used only where the importer's processing is not itself subject to the GDPR. The Commission says a separate set for importers under the GDPR is being developed."
+    citation: "Decision (EU) 2021/914, recital 7 and Art. 1; Commission Q&A, question 24"
+    sources: [S-SCC914, S-SCCQA]
+    status: verified
+    note: "No adopted second set was found. That absence rests on a web search and the Q&A page, which may be out of date."
+  - id: L-16
+    claim: "Remote access from a third country, by a processor there, to data stored in the EU is a transfer under Chapter V. EU hosting alone does not avoid the transfer rules."
+    citation: "EDPB Guidelines 05/2021, example 11"
+    sources: [S-EDPB-0521]
+    status: verified
+  - id: L-17
+    claim: "Data that a person in the EU gives directly to a company outside it is not a transfer, because there is no exporter."
+    citation: "EDPB Guidelines 05/2021, examples 1 to 3"
+    sources: [S-EDPB-0521]
+    status: verified
+    note: "Relevant to website leads."
+  - id: L-18
+    claim: "India has no EU adequacy decision, so an EU to India transfer needs Art. 46 safeguards or an Art. 49 derogation."
+    citation: "GDPR Art. 45, 46, 49; Commission adequacy list"
+    sources: [S-ADEQ, S-GDPR]
+    status: verified
+    note: "India does not appear on the Commission's list as read on the check date."
+  - id: L-19
+    claim: "Module Two (controller to processor) also meets the Art. 28(3) contract requirement, requires the importer to report breaches to the exporter without undue delay, and requires both sides to assess the destination country's law and practice."
+    citation: "Decision (EU) 2021/914, recital 9; Annex, clause 8.6(c) of Module Two and clause 14"
+    sources: [S-SCC914]
+    status: verified
+
+  # --- CV ranking ---
+  - id: L-20
+    claim: "A DPIA is required where processing is likely to result in a high risk, in particular for systematic and extensive evaluation of people by automated means on which significant decisions are based. The duty is the controller's; the processor assists."
+    citation: "GDPR Art. 35(1), 35(3)(a), 28(3)(f)"
+    sources: [S-GDPR]
+    status: verified
+    note: "For client recruitment the formal DPIA duty therefore sits with each EU client. The company's own assessment has to say in what capacity it is written."
+  - id: L-21
+    claim: "Meeting two of the nine WP 248 criteria will in most cases mean a DPIA is required."
+    citation: "WP 248 rev.01, section III.B"
+    sources: [S-WP248]
+    status: verified
+  - id: L-22
+    claim: "Producing a score can itself be an automated decision under Art. 22(1) where a third party draws strongly on it to enter into, carry out or end a contract with the person."
+    citation: "CJEU C-634/21, operative part"
+    sources: [S-SCHUFA, S-GDPR]
+    status: verified
+    note: "The case is about credit scores. Applying it to CV ranking is an inference: open, counsel to confirm."
+  - id: L-23
+    claim: "The EDPB's DPIA template is a consultation version. No final version was found."
+    citation: "EDPB news, 14 April 2026; consultation closed 9 June 2026"
+    sources: [S-EDPB-DPIA]
+    status: unverified
+    note: "The consultation is verified. The absence of a final version rests on a search. National authority DPIA lists (Art. 35(4)) were not checked: they depend on which member states the clients are in, fixed in Phase 1."
+  - id: L-24
+    claim: "AI systems meant to filter job applications or evaluate candidates are listed as high-risk. The exceptions for minor tasks never apply where the system profiles people."
+    citation: "AI Act Art. 6(2), 6(3), Annex III point 4(a)"
+    sources: [S-AIACT]
+    status: verified
+  - id: L-25
+    claim: "The high-risk requirements for Annex III systems apply from 2 December 2027, not 2 August 2026."
+    citation: "Regulation (EU) 2026/1744, amending AI Act Art. 113"
+    sources: [S-AI1744]
+    status: verified
+  - id: L-26
+    claim: "The AI Act also covers providers and deployers outside the EU where the system's output is used in the EU."
+    citation: "AI Act Art. 2(1)(c)"
+    sources: [S-AIACT]
+    status: verified
+    note: "Context only. This project does not assess AI Act conformity."
+
+  # --- DPDP ---
+  - id: L-27
+    claim: "The main DPDP duties (sections 3 to 17 except 6(9), and Rules 3, 5 to 16, 22 and 23) start eighteen months after publication on 13 November 2025, that is 13 May 2027. They are not in force today."
+    citation: "G.S.R. 843(E), para (c); DPDP Rules 2025, Rule 1(4)"
+    sources: [S-COMM, S-RULES, S-CORR]
+    status: verified
+    note: "13 May 2027 is counted from the Gazette date. The corrigenda (G.S.R. 892(E)) change no date."
+  - id: L-28
+    claim: "The idea of shortening the eighteen months to twelve has not become law."
+    citation: "Press reports from January 2026"
+    sources: []
+    status: unverified
+    note: "No amending notification was found in web searches. The Gazette itself was not searched exhaustively. Recheck before release."
+  - id: L-29
+    claim: "The Removal of Difficulties Order makes two wording fixes: 'of a person with disability' in section 9(1), and 'data audit' in section 10(2)(c)(ii). It adds no duty, moves no date, and has been in force since publication on 6 October 2026."
+    citation: "S.O. 5458(E), paras 1 and 2"
+    sources: [S-ROD]
+    status: verified
+    note: "Little effect here: section 9 matters only for children or people under guardianship, and section 10 only for Significant Data Fiduciaries."
+  - id: L-30
+    claim: "Where a person based in India processes data of people outside India under a contract with a person outside India, Chapter II (except section 8(1) and 8(5)), Chapter III and section 16 do not apply."
+    citation: "DPDP Act s.17(1)(d)"
+    sources: [S-DPDPA]
+    status: verified
+    note: "This covers most of the EU client work. What is left is responsibility for compliance and reasonable security safeguards. The DPDP breach notice in section 8(6) is among the duties switched off."
+  - id: L-31
+    claim: "DPDP duties fall on the Data Fiduciary. No provision of the Act that mentions a Data Processor puts a duty directly on it; its duties come through the contract."
+    citation: "DPDP Act s.2(k), 8(1), 8(2), 8(5), 8(7), 11(1)"
+    sources: [S-DPDPA]
+    status: verified
+    note: "Every mention of 'Data Processor' in the Act was read. This closes a point the GRC project left unverified (D-22)."
+  - id: L-32
+    claim: "Employment purposes are a legitimate use that needs no consent. The Act has no general legitimate-interests or contract ground."
+    citation: "DPDP Act s.4, 7, 7(i)"
+    sources: [S-DPDPA, S-GRC]
+    status: verified
+    note: "Section 7(i) was read again on the check date. The statement that no other ground exists is reused from the GRC project (D-07, checked 2026-11-29). Whether 7(i) covers job applicants, who are not yet employees, is open: counsel to confirm."
+  - id: L-33
+    claim: "On a personal data breach the Data Fiduciary must tell each affected person and the Board without delay, and give the Board a detailed report within 72 hours of becoming aware. There is no risk threshold."
+    citation: "DPDP Act s.8(6); Rule 7"
+    sources: [S-DPDPA, S-RULES]
+    status: verified
+    note: "Applies from 13 May 2027, and only where the company is the Data Fiduciary and section 17(1)(d) does not apply."
+  - id: L-34
+    claim: "Personal data, traffic data and logs of processing must be kept for at least one year from the processing, then erased unless another law requires longer."
+    citation: "Rule 8(3)"
+    sources: [S-RULES]
+    status: verified
+    note: "Can conflict with an erasure request. Whether it reaches EU client data despite section 17(1)(d) is open: counsel to confirm."
+  - id: L-35
+    claim: "The period a fiduciary publishes for answering grievances may not exceed ninety days. No response time is set for access, correction or erasure requests as such."
+    citation: "Rule 14"
+    sources: [S-RULES]
+    status: open
+    note: "The wording was read again and stays ambiguous: it can be read as a cap on the published period, not a deadline for each grievance. Same as D-15 in the GRC project."
+  - id: L-36
+    claim: "No country has been restricted under section 16, and no Significant Data Fiduciary has been notified."
+    citation: "DPDP Act s.10, 16"
+    sources: []
+    status: unverified
+    note: "Rests on web searches with no hits on 2026-12-28. Same position as D-20 in the GRC project."
+  - id: L-37
+    claim: "Where consent was given before the Act commenced, a notice is due as soon as reasonably practicable. Which date counts as commencement is not stated."
+    citation: "DPDP Act s.5(2)"
+    sources: [S-DPDPA]
+    status: open
+    note: "Text read again. Same as D-02 in the GRC project: 13 May 2027 is the most likely trigger."
+
+  # --- Indian law in force today ---
+  - id: L-38
+    claim: "A body corporate must report the listed cyber incidents, including data breaches and data leaks, to CERT-In within 6 hours of noticing them or being told of them. This applies to any entity, whatever its role in the processing."
+    citation: "CERT-In Directions 2022, para (ii) and Annexure I items xi and xii; FAQ 24 to 26"
+    sources: [S-CERTIN, S-CERTFAQ]
+    status: verified
+    note: "In force now. It runs beside the GDPR and contract clocks, including for EU client data."
+  - id: L-39
+    claim: "Logs of ICT systems must be kept for a rolling 180 days within Indian jurisdiction. The FAQ says copies may be held abroad if they can be produced to CERT-In in reasonable time."
+    citation: "CERT-In Directions 2022, para (iv); FAQ 35"
+    sources: [S-CERTIN, S-CERTFAQ]
+    status: verified
+  - id: L-40
+    claim: "Until 13 May 2027, section 43A of the IT Act and the 2011 rules on sensitive personal data remain the general Indian data protection law for the company."
+    citation: "DPDP Act s.44(2)(a); G.S.R. 843(E), para (c)"
+    sources: [S-DPDPA, S-COMM, S-GRC]
+    status: unverified
+    note: "That section 43A is omitted only from 13 May 2027 is verified. The 2011 rules were read by the GRC project in a copy on a non-official site. The brief did not list this law; it matters for staff data today."
+
+  # --- Standard ---
+  - id: L-41
+    claim: "ISO/IEC 27701:2025 (edition 2, October 2025) replaces the 2019 edition and can be used without ISO/IEC 27001."
+    citation: "ISO standard page; foreword of the 2025 edition"
+    sources: [S-ISO, S-ISO-TOC]
+    status: verified
+  - id: L-42
+    claim: "Numbers and titles of the individual Annex A controls."
+    citation: "ISO/IEC 27701:2025, Annex A"
+    sources: []
+    status: unverified
+    note: "Not found in a free official source. The preview gives clause titles 4 to 10 and annex titles only: Annex A (normative) controls, Annex B (normative) guidance, Annex D mapping to the GDPR, Annex F correspondence with the 2019 edition. Map at clause level unless a copy is bought."
+
+similar_projects:
+  # Found by GitHub search on 2026-12-28. READMEs read, code and documents not reviewed. Nothing copied.
+  - repo: "Andrea1864/gdpr-ropa-fintech"
+    url: "https://github.com/Andrea1864/gdpr-ropa-fintech"
+    what: "Excel RoPA for a fictional payments company in Barcelona, with vendor and DPIA registers."
+  - repo: "Andrea1864/gdpr-ropa-healthcare"
+    url: "https://github.com/Andrea1864/gdpr-ropa-healthcare"
+    what: "Same approach for a fictional clinic, with Art. 6 and Art. 9 bases side by side."
+  - repo: "SanikaMahamulkar/gdpr-ropa-automation"
+    url: "https://github.com/SanikaMahamulkar/gdpr-ropa-automation"
+    what: "JSON activity records, a DPIA screening script and a generated RoPA. Closest to the planned data model."
+  - repo: "jvch0512/gdpr-ropa-lint"
+    url: "https://github.com/jvch0512/gdpr-ropa-lint"
+    what: "Checks a CSV RoPA for missing bases, safeguards and retention. MIT."
+  - repo: "aminafara123/privacy-assessment-kit"
+    url: "https://github.com/aminafara123/privacy-assessment-kit"
+    what: "DPIA template and two DPIAs of the author's own software, traced in the code. MIT."
+  - repo: "mukul975/Privacy-Data-Protection-Skills"
+    url: "https://github.com/mukul975/Privacy-Data-Protection-Skills"
+    what: "Privacy procedures written for AI agents, including the DPDP Act. Apache-2.0."
+
+company_name:
+  proposed: "Karmilekha"
+  meaning: "Coined from Indian-language words for worker (karmi) and written record (lekha)."
+  checked: 2026-12-28
+  checks:
+    - what: "Web searches for the name, alone and with HR software, company and trademark terms"
+      result: "No match. Nearest names: Karmika (Bengaluru), KarmiKare, Karmily (jewellery)."
+    - what: "Registry lookups for karmilekha.com and karmilekha.in"
+      result: "Not registered (404 from both registries)."
+    - what: "DNS lookup for karmilekha.eu"
+      result: "No such domain. This does not prove it is unregistered."
+    - what: "GitHub users and repositories"
+      result: "No match."
+    - what: "Company register (MCA), Indian trade mark register, EUIPO"
+      result: "Not checked. These need a manual search."
+  status: unverified
+  rejected:
+    - name: "Rozvanta"
+      reason: "Rozvanta Gold is a medicine sold in India."
+    - name: "Karmivanta"
+      reason: "No match found, but the ending repeats the name of Vanta, a real compliance software company."
+  contact_domain: "karmilekha.example (reserved for documentation, cannot be registered)"
