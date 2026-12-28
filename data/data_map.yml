@@ -1,0 +1,198 @@
+# Data map: which personal data sits where. One entry (M-NN) per place and kind of data.
+# Fictional company, portfolio exercise, not legal advice.
+#
+# It lists only what the profile says. If the profile is silent, the note says so and nothing is
+# filled in. Phase 5 tests this map against a database, so a gap here is left as a gap.
+# place: a system (SYS-NN) or a vendor (V-NN). health: true if the entry can hold health data.
+# Each entry cites facts, flows, or (field "profile") the system or vendor row it is taken from.
+# activities: [] means no activity in the profile covers the entry.
+
+entries:
+  - id: M-01
+    places: [SYS-01, SYS-02]
+    activities: [A-01, A-06]
+    people: "Client employees and their emergency contacts"
+    data: ["name", "contact details", "date of birth", "national identifier", "job", "salary", "bank account", "emergency contact"]
+    health: false
+    facts: [P-005, P-017]
+    flows: [DF-01, DF-06]
+    note: "Each client chooses the fields. Which clients load a national identifier, and which kind, is not recorded."
+  - id: M-02
+    places: [SYS-01, SYS-02]
+    activities: [A-01, A-06]
+    people: "Client employees"
+    data: ["clock-in and clock-out times", "IP address"]
+    health: false
+    facts: [P-007, P-017]
+    flows: [DF-01, DF-06]
+    note: ""
+  - id: M-03
+    places: [SYS-01, SYS-02]
+    activities: [A-02, A-06]
+    people: "Client employees"
+    data: ["leave type, including sick leave", "free-text reason", "doctor's note"]
+    health: true
+    facts: [P-006, P-017]
+    flows: [DF-01, DF-06]
+    note: "Clients can switch off the text and the upload."
+  - id: M-04
+    places: [SYS-01, SYS-02]
+    activities: [A-03, A-06]
+    people: "Applicants to clients"
+    data: ["CV", "contact details", "answers", "text and fields taken from the CV", "hiring outcome"]
+    health: false
+    facts: [P-008, P-009, P-013, P-017]
+    flows: [DF-02, DF-03, DF-05, DF-06]
+    note: "What applicants write in a CV is not controlled."
+  - id: M-05
+    places: [V-02]
+    activities: [A-03]
+    people: "Applicants to clients"
+    data: ["uploaded CV", "text and fields taken from it"]
+    health: false
+    facts: []
+    flows: [DF-03]
+    profile: [V-02]
+    note: ""
+  - id: M-06
+    places: [SYS-03]
+    activities: [A-04]
+    people: "Applicants to clients"
+    data: ["CV text", "score"]
+    health: false
+    facts: [P-010, P-016]
+    flows: [DF-04]
+    profile: [SYS-03]
+    note: "CV text can contain a photo or date of birth. The profile does not say how long the ranking service keeps its copy."
+  - id: M-07
+    places: [SYS-08]
+    activities: [A-05]
+    people: "Applicants to the clients named in P-013"
+    data: ["CV", "hiring outcome", "the earlier ranking model, tuned on them"]
+    health: false
+    facts: [P-013, P-040]
+    flows: [DF-05]
+    profile: [SYS-08]
+    note: "Whether the copy still exists is not recorded. Whether the model itself holds personal data is not assessed."
+  - id: M-08
+    places: [SYS-04]
+    activities: [A-06]
+    people: "Client employees and applicants shown in tickets"
+    data: ["tickets", "screenshots", "files"]
+    health: false
+    facts: [P-029]
+    flows: [DF-07]
+    profile: [V-03]
+    note: "The profile does not say what the screenshots and files show beyond client employees or applicants."
+  - id: M-09
+    places: [SYS-05]
+    activities: [A-07]
+    people: "Client contacts"
+    data: ["client contacts", "email history"]
+    health: false
+    facts: []
+    flows: []
+    profile: [SYS-05]
+    note: "The profile gives no flow into this entry."
+  - id: M-10
+    places: [SYS-05]
+    activities: [A-10]
+    people: "Sales leads"
+    data: ["demo form", "email history"]
+    health: false
+    facts: [P-003, P-032]
+    flows: [DF-09]
+    profile: [SYS-05]
+    note: "The fields of the demo form are not recorded."
+  - id: M-11
+    places: [SYS-05]
+    activities: [A-11]
+    people: "Website visitors"
+    data: ["website visits", "analytics cookie", "marketing cookie"]
+    health: false
+    facts: [P-033]
+    flows: [DF-09]
+    profile: [SYS-05]
+    note: ""
+  - id: M-12
+    places: [SYS-02]
+    activities: [A-08]
+    people: "The company's staff and former staff"
+    data: ["contact details", "PAN", "bank account", "salary", "reviews", "leave", "doctor's notes"]
+    health: true
+    facts: [P-038]
+    flows: [DF-10]
+    note: ""
+  - id: M-13
+    places: [SYS-06, V-06]
+    activities: [A-08]
+    people: "The company's staff"
+    data: ["pay", "PAN", "bank account", "leave days"]
+    health: false
+    facts: [P-038]
+    flows: [DF-11, DF-12]
+    note: "Monthly spreadsheet, sent by email. How long the sent copies are kept is not recorded."
+  - id: M-14
+    places: [SYS-06]
+    activities: [A-09]
+    people: "Applicants to the company"
+    data: ["applications sent by email"]
+    health: false
+    facts: [P-029, P-039]
+    flows: [DF-13]
+    note: ""
+  - id: M-15
+    places: [SYS-06]
+    activities: []
+    people: "People who ask about their data"
+    data: ["requests sent by email"]
+    health: false
+    facts: [P-030]
+    flows: [DF-14]
+    note: "The profile has no activity for handling requests, so there is no record for it either."
+  - id: M-16
+    places: [SYS-01, SYS-02]
+    activities: [A-12]
+    people: "Users of the product; staff who open client data"
+    data: ["access logs", "application logs"]
+    health: false
+    facts: [P-018, P-020]
+    flows: []
+    note: "The profile gives the region of the logs, not the system. What they contain is not recorded in detail."
+  - id: M-17
+    places: [SYS-07]
+    activities: [A-12]
+    people: "Users of the product"
+    data: ["name", "email", "page address"]
+    health: false
+    facts: [P-020]
+    flows: [DF-08]
+    note: "Error reports can include these."
+  - id: M-18
+    places: [SYS-01, SYS-02]
+    activities: [A-01, A-02, A-03, A-04, A-08]
+    people: "Everyone in the production databases and files"
+    data: ["backups of databases and files"]
+    health: true
+    facts: [P-017]
+    flows: []
+    backup: true
+    note: "Kept for 35 days in the same region."
+  - id: M-19
+    places: [SYS-01, SYS-02]
+    activities: [A-04, A-06]
+    people: "Applicants to clients"
+    data: ["score", "matched keywords"]
+    health: false
+    facts: [P-010, P-011]
+    flows: [DF-04, DF-06]
+    note: "The recruiter's list shows the keywords. Where they are stored is not recorded."
+  - id: M-20
+    places: [SYS-04]
+    activities: [A-07]
+    people: "Client staff who send tickets"
+    data: ["tickets"]
+    health: false
+    facts: [P-029]
+    flows: [DF-07]
+    note: "Which contact details a ticket holds is not recorded."

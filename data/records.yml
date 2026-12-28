@@ -1,0 +1,210 @@
+# Records of processing: what GDPR Art. 30(1) and 30(2) ask for (L-47), plus the legal basis.
+# Fictional company, portfolio exercise, not legal advice.
+#
+# People, data and vendors come from data_map.yml and profile.yml. They are not repeated here.
+# {P-NNN} in a text is replaced by the wording of that fact.
+# reach: the open question that decides whether the GDPR binds the company here, or "none".
+# basis status:
+#   client          for the client to set, because the client is the controller. None is recorded here.
+#   possible        a basis could fit, but the company has recorded none and it is not tested yet
+#   part            shown or possible for some of the processing, not for the rest
+#   none_shown      the facts show no basis
+#   open            whether the ground fits is a question for counsel
+#   not_applicable  that law does not cover the activity on these facts
+# retention status: set | partly | client_sets | none | not_recorded
+# transfer status: none | open | facts_only. facts_only is required for the vendors with a reserved
+#   rating: the page then prints the contract line from the profile and nothing else.
+# duty answers: yes | depends | not_covered. "today" is Art. 30(5) in force (L-05). "omnibus" is the signed
+#   text that is not in force (L-07, L-08). Both assume the GDPR binds the company for the activity.
+
+transfers:
+  - id: TR-01
+    what: "Staff in Ahmedabad view data of EU clients held in Germany"
+    to: "India"
+    flows: [DF-06]
+    activities: [A-01, A-02, A-03, A-04, A-06]
+    status: open
+    detail: "Viewing from India counts as a transfer (L-16). {P-022} {P-023} The clauses can be used if the GDPR does not bind the company directly. If it does, they are not meant for this case (L-15), and no other safeguard is recorded. See Q-01."
+  - id: TR-02
+    what: "Uploaded CVs go to V-02"
+    to: "United States"
+    flows: [DF-03]
+    activities: [A-03]
+    vendor: V-02
+    status: facts_only
+  - id: TR-03
+    what: "Tickets, screenshots and files go to V-03"
+    to: "United States"
+    flows: [DF-07]
+    activities: [A-06, A-07]
+    vendor: V-03
+    status: facts_only
+  - id: TR-04
+    what: "Error reports go to V-07"
+    to: "United States"
+    flows: [DF-08]
+    activities: [A-12]
+    vendor: V-07
+    status: none
+    detail: "The company holds no data processing agreement with V-07, and no other safeguard is recorded."
+  - id: TR-05
+    what: "CVs of EU clients were copied to the tuning workspace in Mumbai"
+    to: "India"
+    flows: [DF-05]
+    activities: [A-05]
+    status: open
+    detail: "The signed clauses are for the company as a processor (P-022). Whether they reach this copy depends on Q-02, and whether they can be used at all depends on Q-01."
+
+records:
+  - activity: A-01
+    purpose: "Keep employee records and attendance for the client employer"
+    categories: "Storing, showing and backing up records that the client loads"
+    reach: Q-01
+    gdpr: {status: client, text: "The client decides it. Which one it uses is not recorded."}
+    dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+    retention: {status: partly, text: "Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays.", facts: [P-017, P-027]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. Attendance records are also part of the core service, so the data protection officer route has to be checked."}
+    notes:
+      - "National identifiers: Dutch and Irish law limit who may use a BSN or PPSN, and for what (L-62, L-63, L-64). Whether clients load them is not recorded."
+  - activity: A-02
+    purpose: "Keep leave and sickness records for the client employer"
+    categories: "Storing, showing and backing up leave entries, reasons and doctor's notes"
+    reach: Q-01
+    gdpr: {status: client, text: "The client decides it, with a condition for health data (L-50). Which one it uses is not recorded."}
+    dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+    retention: {status: partly, text: "Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays.", facts: [P-017, P-027]}
+    today: {answer: "yes", why: "The processing is not occasional and includes health data."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. Health data for employment duties is not enough by itself (L-07). If it counts as large-scale core processing, the data protection officer route applies."}
+    notes:
+      - "Netherlands: an employer may not record the nature or cause of an illness (L-55). The free-text reason and the doctor's note can hold both. How many of the clients that kept these fields are Dutch is not recorded."
+      - "Both countries have a law that lets employers process health data for certain duties (L-56, L-58)."
+      - "Ireland: in one case the authority said payroll needs absence dates, not the certificate (L-59). No wider Irish position was confirmed."
+  - activity: A-03
+    purpose: "Run job pages and collect applications for the client's vacancies"
+    categories: "Collecting, storing, reading, showing and backing up applications"
+    reach: Q-01
+    gdpr: {status: client, text: "The client decides it. Which one it uses is not recorded."}
+    dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+    retention: {status: client_sets, text: "{P-028} After a client leaves, its data is deleted within 90 days; backups last 35 days. For the copy at V-02, see the vendor page.", facts: [P-017, P-027]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. Applications are part of the core service, so the data protection officer route has to be checked."}
+    notes:
+      - "The job page does not name the company and shows a privacy notice only if the client added one (P-008)."
+  - activity: A-04
+    reach: Q-01
+    retention: {status: partly, text: "Scores in the production databases are deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for a client that stays, or for the ranking service's own copy.", facts: [P-017, P-027]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. It is part of the core service, so the data protection officer route has to be checked."}
+    notes:
+      - "Both versions of the record are shown and neither is preferred."
+      - "The facts on who decides what are P-010 to P-012."
+    branches:
+      - role: processor
+        purpose: "Score and sort applications for the client's vacancy"
+        categories: "Scoring, sorting and, if the client chooses, hiding applications"
+        gdpr: {status: client, text: "The client decides it. Which one it uses is not recorded."}
+        dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+        differs: "The record names each client as controller. The client's instructions belong on file."
+      - role: controller
+        purpose: "Score and sort applications for the client's vacancy"
+        gdpr: {status: none_shown, text: "The company has recorded none, and the facts do not show one."}
+        dpdp: {status: none_shown, text: "For Indian applicants the facts show neither consent nor a listed use (L-32). For EU clients the exemption in L-30 needs a contract with a person outside India: counsel to confirm that it holds in this role."}
+        differs: "The record names the company as controller, and the client too if they decide jointly. It must list people, data, recipients and erasure periods, and the company needs its own basis."
+  - activity: A-05
+    reach: Q-01
+    retention: {status: not_recorded, text: "Whether the copy and the earlier model were deleted is not recorded.", facts: [P-040]}
+    today: {answer: "depends", why: "Yes if the copy still exists, because storing it is processing. If it was deleted, the record is only history."}
+    omnibus: {answer: "depends", why: "Only if the copy still exists. Then it is needed if the screening finds a likely high risk, or if the data protection officer route applies."}
+    notes:
+      - "Both versions of the record are shown and neither is preferred."
+      - "The DPDP duties were not in force when the tuning took place (L-27)."
+    branches:
+      - role: processor
+        purpose: "Tune the ranking model with CVs and hiring outcomes, for the clients they came from"
+        categories: "Copying CVs and hiring outcomes, and tuning a model on them"
+        gdpr: {status: client, text: "The client decides it. Which one it uses is not recorded."}
+        dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+        differs: "The record names each client as controller. The client's instructions belong on file: none is recorded, and no contract mentions tuning (P-015)."
+      - role: controller
+        purpose: "Improve the company's own ranking model"
+        gdpr: {status: none_shown, text: "The company has recorded none, and the facts do not show one."}
+        dpdp: {status: none_shown, text: "If the copy still exists on 13 May 2027 it needs a ground, and the facts show none. For CVs of EU clients, counsel to confirm whether L-30 helps."}
+        differs: "The record names the company as controller. It must list people, data, recipients and erasure periods, and the company needs its own basis."
+  - activity: A-06
+    purpose: "Solve client tickets and errors in the client's service"
+    categories: "Viewing client data in production; storing tickets, screenshots and files"
+    reach: Q-01
+    gdpr: {status: client, text: "The client decides it. Which one it uses is not recorded."}
+    dpdp: {status: client, text: "Indian clients set their own ground. For EU clients most duties are switched off (L-30)."}
+    retention: {status: none, text: "Support tickets have no end date.", facts: [P-029]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. Support opens the same data as the core service, so the data protection officer route has to be checked."}
+    notes:
+      - "Staff do not have to give a ticket number or reason when they open client data (P-042), so the record cannot show that each access served a client's request."
+  - activity: A-07
+    purpose: "Run support and contracts with clients"
+    reach: Q-03
+    gdpr: {status: possible, text: "Legitimate interests, Art. 6(1)(f). Not tested yet. The contract basis does not fit, because the contract is with the employer and not the person (L-49)."}
+    dpdp: {status: part, text: "Possible for people who contact support themselves: data given voluntarily for a stated purpose, s.7(a). None shown for contacts named by someone else. Whether L-30 covers contacts at EU clients: counsel to confirm."}
+    retention: {status: none, text: "Tickets have no end date. No period is recorded for client contacts.", facts: [P-029]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity."}
+    notes:
+      - "These people have no privacy notice (P-031)."
+  - activity: A-08
+    purpose: "Employ and pay staff, and keep leave and review records"
+    reach: none
+    gdpr: {status: not_applicable, text: "All staff are in India and the company has no establishment in the EU (P-002, P-039)."}
+    dpdp: {status: possible, text: "Employment purposes, s.7(i), from 13 May 2027 (L-27, L-32). Whether it still covers former staff is not tested. Until then the older Indian rules on sensitive data apply (L-40, unverified)."}
+    retention: {status: none, text: "Records of former staff have no end date. No period is recorded for current staff.", facts: [P-029]}
+    today: {answer: "not_covered", why: "The GDPR does not cover this activity."}
+    omnibus: {answer: "not_covered", why: "The GDPR does not cover this activity."}
+    notes:
+      - "The DPDP Act asks for no general record of processing (L-53, unverified). The entry is kept because requests, retention and breaches need it."
+      - "The bureau's engagement letter is silent on sub-processors, breaches and deletion (V-06)."
+      - "Staff have no privacy notice (P-031)."
+  - activity: A-09
+    purpose: "Hire the company's own staff"
+    reach: none
+    gdpr: {status: not_applicable, text: "All applicants are in India and the company has no establishment in the EU (P-002, P-039)."}
+    dpdp: {status: open, text: "Data given voluntarily, s.7(a), or employment purposes, s.7(i). Whether 7(i) covers applicants is open (L-32)."}
+    retention: {status: partly, text: "Unsuccessful applications are deleted from the mailbox after 12 months. No period is recorded for other copies.", facts: [P-029]}
+    today: {answer: "not_covered", why: "The GDPR does not cover this activity."}
+    omnibus: {answer: "not_covered", why: "The GDPR does not cover this activity."}
+    notes:
+      - "Applicants have no privacy notice (P-031)."
+  - activity: A-10
+    purpose: "Answer demo requests and send marketing email"
+    reach: Q-03
+    gdpr: {status: part, text: "Marketing email: none shown. The form ties 'you agree to receive updates' to the demo request, with no separate choice (P-032), so it does not show consent (L-49, L-52). Answering the demo request itself: legitimate interests is possible, not tested yet."}
+    dpdp: {status: part, text: "Marketing email: none shown, for the same reason (L-66). Answering the demo request: data given voluntarily, s.7(a), is possible. Whether the Act covers leads in the EU is open (L-65)."}
+    retention: {status: none, text: "Sales leads have no end date.", facts: [P-029]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. The data protection officer route does not apply: marketing supports the business and is not its core activity."}
+    notes:
+      - "The unsubscribe link works (P-032). That does not replace consent."
+      - "The website notice covers website visitors only (P-031)."
+      - "The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile."
+  - activity: A-11
+    purpose: "Measure website use and support marketing"
+    reach: Q-03
+    gdpr: {status: none_shown, text: "None shown. The cookies are set before the visitor chooses anything (P-033). Cookies that are not strictly necessary need consent (L-46)."}
+    dpdp: {status: none_shown, text: "The facts show neither consent nor a listed use (L-32). Whether the Act covers visitors in the EU is open (L-65)."}
+    retention: {status: not_recorded, text: "No period is recorded.", facts: []}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. The data protection officer route does not apply: website statistics are not the core activity."}
+    notes:
+      - "The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile."
+      - "V-04 may use visit data for its own statistics. Whether that makes it a controller too is not tested."
+  - activity: A-12
+    purpose: "Keep the service safe and working"
+    reach: Q-03
+    gdpr: {status: possible, text: "Legitimate interests, Art. 6(1)(f). Not tested yet."}
+    dpdp: {status: part, text: "Possible for logs about the company's own staff: employment purposes, s.7(i), which include protecting the employer from loss. None shown for client users: the Act has no general legitimate-interests ground (L-32). Whether L-30 covers users at EU clients: counsel to confirm."}
+    retention: {status: set, text: "Logs are kept for 90 days. Error reports are deleted after 90 days, according to the terms of V-07.", facts: [P-020]}
+    today: {answer: "yes", why: "The processing is not occasional."}
+    omnibus: {answer: "depends", why: "Needed if the screening finds a likely high risk. The data protection officer route does not apply: logging supports the service."}
+    notes:
+      - "The log period is shorter than the 180 days CERT-In asks for (L-39), and than the one year due from 13 May 2027 (L-34)."
+      - "V-07 is not on the public list of sub-processors (P-026)."

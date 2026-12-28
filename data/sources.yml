@@ -62,6 +62,56 @@ sources:
     url: "http://publications.europa.eu/resource/celex/02002L0058-20091219"
     official: true
     read: sections
+  - id: S-UAVG
+    title: "Dutch GDPR Implementation Act (UAVG), text in force from 1 September 2026"
+    url: "https://wetten.overheid.nl/BWBR0040940/"
+    official: true
+    read: sections
+    note: "In Dutch. Read in the XML of the official repository, Arts 22, 30 and 46."
+  - id: S-AP-SICK2016
+    title: "Dutch authority (AP), policy rules on health data of sick employees, Staatscourant 2016, 21703"
+    url: "https://zoek.officielebekendmakingen.nl/stcrt-2016-21703.html"
+    official: true
+    read: sections
+    note: "In Dutch. Sections 4.7 and 6.1 read, summary searched."
+  - id: S-BWB-SICK
+    title: "Official Dutch law register, entry BWBR0037896 for the 2016 policy rules"
+    url: "https://wetten.overheid.nl/BWBR0037896/"
+    official: true
+    read: page
+    note: "Read as the register's search result, not the web page: valid from 29 April 2016, no end date."
+  - id: S-AP-SICKWEB
+    title: "Dutch authority (AP), web pages: rules for employers regarding sick employees; registration in an absenteeism system"
+    url: "https://www.autoriteitpersoonsgegevens.nl/en/themes/employment-and-benefits/sick-employees/rules-for-employers-regarding-sick-employees"
+    official: true
+    read: page
+  - id: S-AP-BSN
+    title: "Dutch authority (AP), web page: BSN at work"
+    url: "https://www.autoriteitpersoonsgegevens.nl/en/themes/identification/citizen-service-number-bsn/bsn-at-work"
+    official: true
+    read: page
+  - id: S-IE-DPA
+    title: "Irish Data Protection Act 2018, section 46, as enacted"
+    url: "https://www.irishstatutebook.ie/eli/2018/act/7/section/46/enacted/en/html"
+    official: true
+    read: sections
+    note: "Later amendments were not checked: the updated text could not be opened."
+  - id: S-IE-SWCA
+    title: "Irish Social Welfare Consolidation Act 2005, section 262, updated text of the Law Reform Commission"
+    url: "https://revisedacts.lawreform.ie/eli/2005/act/26/section/262/revised/en/html"
+    official: true
+    read: sections
+  - id: S-DPC-CS2025
+    title: "Irish authority (DPC), Case Studies 2025, case studies 14 and 15"
+    url: "https://www.dataprotection.ie/sites/default/files/uploads/2026-06/DPC-Case-Studies-Booklet-2025-Final.pdf"
+    official: true
+    read: sections
+  - id: S-DPC-EMP
+    title: "Irish authority (DPC), Data Protection in the Workplace: Employer Guidance"
+    url: "https://www.dataprotection.ie/en/dpc-guidance/data-protection-in-the-workplace-employer-guidance"
+    official: true
+    read: not_read
+    note: "The page refused access on 2026-12-29."
   - id: S-AP-DPIA
     title: "Dutch authority (AP), list of processing that needs a DPIA, Staatscourant 2019, 64418"
     url: "https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.html"
@@ -255,7 +305,7 @@ claims:
     sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY, S-CELLAR]
     checked: 2026-12-29
     status: unverified
-    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue, and the one for 29 December the 28 December issue). On 2026-12-29 the file was unchanged, and a Publications Office query for acts dated 16 December did not show it. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
+    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue, and the one for 29 December the 28 December issue). On 2026-12-29 the file was unchanged, and no title among the acts dated 16 December in a Publications Office query mentions Regulation 2016/679. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
 
   # --- Scope and roles ---
   - id: L-09
@@ -290,6 +340,147 @@ claims:
     sources: [S-EDPB-0720]
     status: verified
     note: "Relevant to Q-02 in the profile, which stays open."
+
+  # --- What a record holds, and legal bases ---
+  - id: L-47
+    claim: "A controller's record lists purposes, people, data, recipients, transfers and, where possible, erasure periods and security measures. A processor's record lists the controllers it acts for, the categories of processing, transfers and, where possible, security measures. A legal basis is not on either list."
+    citation: "GDPR Art. 30(1), 30(2)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+    note: "This project adds the basis because the controller needs one anyway (L-49)."
+
+  - id: L-48
+    claim: "Under Module Two the importer must keep documentation of the processing it does for the exporter. This duty comes from the contract and does not depend on Art. 30(5)."
+    citation: "Decision (EU) 2021/914, Annex, clause 8.9(b) of Module Two"
+    sources: [S-SCC914]
+    checked: 2026-12-29
+    status: verified
+
+  - id: L-49
+    claim: "Processing needs one of six bases. The contract basis covers a contract with the person, not with the person's employer. Consent must be freely given, specific, informed and unambiguous, and asked for apart from other matters."
+    citation: "GDPR Art. 6(1), 4(11), 7(2)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+
+  - id: L-50
+    claim: "Health data may not be processed unless an Art. 9(2) condition is met. For employers the usual one is employment and social security law, as far as national law authorises it."
+    citation: "GDPR Art. 9(1), 9(2)(b)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+    note: "'Usual' is a reading, not the text."
+
+  - id: L-51
+    claim: "Personal data may be kept in identifiable form no longer than its purposes need. The GDPR sets no fixed periods."
+    citation: "GDPR Art. 5(1)(e)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+
+  - id: L-52
+    claim: "Marketing by email needs prior consent. A seller may email its own customers about similar products if they can object easily when the address is collected and in every message. These rules protect natural persons; for others, member states decide."
+    citation: "Directive 2002/58/EC, Art. 13(1), 13(2), 13(5)"
+    sources: [S-EPRIV]
+    checked: 2026-12-29
+    status: verified
+    note: "Dutch and Irish law on email to business addresses was not checked, nor whether it reaches a sender in India."
+
+  - id: L-53
+    claim: "Neither the DPDP Act nor the Rules require a general record of processing like GDPR Art. 30."
+    citation: "DPDP Act; DPDP Rules 2025"
+    sources: [S-DPDPA, S-RULES]
+    checked: 2026-12-29
+    status: unverified
+    note: "Rests on a text search for 'record', which found only other duties, such as logs (L-34) and the Consent Manager's records."
+
+  # --- Sick employees ---
+  - id: L-54
+    claim: "The 2016 Dutch policy rules on sick employees still apply."
+    citation: "Staatscourant 2016, 21703; register entry BWBR0037896"
+    sources: [S-AP-SICK2016, S-BWB-SICK]
+    checked: 2026-12-29
+    status: unverified
+    note: "The register shows no end date, but its file for the entry dates from 2017. The rules cite the law that the GDPR replaced. No update or withdrawal was found. The authority's current GDPR web pages are used instead (L-55), and the 2016 text only as background."
+
+  - id: L-55
+    claim: "In the Netherlands an employer may not record the nature or cause of an illness, even if the employee volunteers it or agrees, except in rare cases with explicit consent. The employer is the controller for absence data. An outside party that runs the absence system is a processor and needs an agreement first."
+    citation: "AP web pages; the 2016 rules, section 4.7, say the same about volunteered data"
+    sources: [S-AP-SICKWEB, S-AP-SICK2016]
+    checked: 2026-12-29
+    status: verified
+    note: "This is the authority's position. Whether it changes anything for a processor whose product offers a reason field is open: counsel to confirm."
+
+  - id: L-56
+    claim: "Dutch law lets employers, and bodies working for them, process health data where needed for entitlements that depend on health, or for reintegration and support in sickness."
+    citation: "UAVG Art. 30(1)"
+    sources: [S-UAVG]
+    checked: 2026-12-29
+    status: verified
+
+  - id: L-57
+    claim: "The Dutch authority calls two years after the employment ends a reasonable maximum for administrative absence data, longer in a dispute."
+    citation: "Staatscourant 2016, 21703, section 6.1"
+    sources: [S-AP-SICK2016]
+    checked: 2026-12-29
+    status: verified
+    note: "Guidance to employers from 2016. It is not the company's own period."
+
+  - id: L-58
+    claim: "Irish law allows special category data to be processed where necessary for a right or duty under employment or social welfare law, with suitable safeguards."
+    citation: "Data Protection Act 2018 (Ireland), s.46"
+    sources: [S-IE-DPA]
+    checked: 2026-12-29
+    status: verified
+    note: "Read as enacted."
+
+  - id: L-59
+    claim: "The Irish authority found that an unclear sick leave policy led an employer to process more health data than needed. It also said payroll needs absence dates, not the certificate. Access must fit the role."
+    citation: "DPC Case Studies 2025, case study 15"
+    sources: [S-DPC-CS2025]
+    checked: 2026-12-29
+    status: verified
+    note: "A case summary, not general guidance. The authority's employer guidance could not be opened (S-DPC-EMP), so no wider Irish position is claimed."
+
+  - id: L-60
+    claim: "In a complaint about a rejected applicant's data kept for 12 months, the Irish authority said the GDPR sets no period, but the controller must be able to justify its own."
+    citation: "DPC Case Studies 2025, case study 14"
+    sources: [S-DPC-CS2025]
+    checked: 2026-12-29
+    status: verified
+
+  # --- National identification numbers ---
+  - id: L-61
+    claim: "Member states may set conditions for using national identification numbers. If they do, the number may be used only with appropriate safeguards."
+    citation: "GDPR Art. 87"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+
+  - id: L-62
+    claim: "In the Netherlands an identification number set by law may be used only to carry out that law or for purposes the law sets. An employer must register an employee's BSN for exchange with the tax authority, and may not use it for other purposes, even with consent."
+    citation: "UAVG Art. 46; AP web page 'BSN at work'"
+    sources: [S-UAVG, S-AP-BSN]
+    checked: 2026-12-29
+    status: verified
+    note: "Whether keeping it in a general HR system fits that purpose is for the client. Counsel to confirm."
+
+  - id: L-63
+    claim: "In Ireland it is an offence to use or ask for a PPSN outside a closed list. The list includes public bodies and a person whose transaction with such a body makes the number relevant."
+    citation: "Social Welfare Consolidation Act 2005, s.262(9)"
+    sources: [S-IE-SWCA]
+    checked: 2026-12-29
+    status: verified
+    note: "The updated text says a 2026 Act restricts this subsection. That Act was not read."
+
+  - id: L-64
+    claim: "Whether an Irish employer, and a software company acting for it, fit that closed list when a PPSN is kept in an HR system."
+    citation: "Social Welfare Consolidation Act 2005, s.262(9)"
+    sources: [S-IE-SWCA]
+    checked: 2026-12-29
+    status: open
+    note: "Payroll reporting to the tax authority is the likely route for the employer. No official page confirming this was read."
 
   # --- Cookies ---
   - id: L-46
@@ -458,6 +649,20 @@ claims:
     sources: [S-DPDPA]
     status: open
     note: "Text read again. Same as D-02 in S-GRC: 13 May 2027 is the most likely trigger."
+
+  - id: L-65
+    claim: "Whether the DPDP Act covers website visitors and sales leads in the EU, whose data an Indian company keeps in Ireland."
+    citation: "DPDP Act s.3(a), 3(b)"
+    sources: [S-DPDPA]
+    checked: 2026-12-29
+    status: open
+    note: "The Act covers digital processing within India, and processing abroad connected with offering goods or services to people in India. Counsel to confirm which applies when staff in India use a system in Ireland."
+  - id: L-66
+    claim: "Consent must be free, specific, informed, unconditional and unambiguous, with a clear affirmative action, and is limited to the data needed for the stated purpose."
+    citation: "DPDP Act s.6(1)"
+    sources: [S-DPDPA]
+    checked: 2026-12-29
+    status: verified
 
   # --- Indian law in force today ---
   - id: L-38
