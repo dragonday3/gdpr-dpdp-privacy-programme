@@ -8,6 +8,8 @@
 #   verified    the text was read in an official source on the check date
 #   unverified  not confirmed in an official source, or rests on an absence of search hits
 #   open        the text was read, but how it applies is a question for counsel
+# An empty sources list means no page states the point; the note says what was searched.
+# checked_default applies to every claim without its own date.
 # All dates are YYYY-MM-DD. "checked" is the date the text was read.
 
 checked_default: 2026-12-28
@@ -155,6 +157,12 @@ sources:
     official: true
     read: sections
 
+  - id: S-PRESS
+    title: "Business Standard, January 2026: MeitY may cut the DPDP timeline to 12 months"
+    url: "https://www.business-standard.com/technology/tech-news/meity-may-cut-compliance-timeline-for-key-dpdp-rules-to-12-months-126012201293_1.html"
+    official: false
+    read: excerpt
+
   # --- Standard ---
   - id: S-ISO
     title: "ISO page for ISO/IEC 27701:2025, edition 2, October 2025"
@@ -203,7 +211,7 @@ claims:
 
   # --- Records of processing and Omnibus IV ---
   - id: L-05
-    claim: "Today, an organisation with fewer than 250 staff is still bound to keep records if its processing is likely to result in a risk, is not occasional, or includes special category data."
+    claim: "Today, an organisation with fewer than 250 staff is still bound to keep records if its processing is likely to result in a risk, is not occasional, or includes special category or criminal conviction data."
     citation: "GDPR Art. 30(5)"
     sources: [S-GDPR]
     status: verified
@@ -213,7 +221,6 @@ claims:
     citation: "2025/0130(COD)"
     sources: [S-OEIL-130, S-EURLEX-130]
     status: verified
-    note: "This is further along than the project brief, which had it as provisionally agreed."
   - id: L-07
     claim: "It replaces Art. 30(5): below 1,000 staff, records are required only for a specific activity that is likely to result in a high risk (Art. 35), or that is a core activity requiring a DPO under Art. 37(1)(b) or (c)."
     citation: "PE-CONS 49/26, Art. 1(2) and recitals 10 to 13"
@@ -225,7 +232,7 @@ claims:
     citation: "PE-CONS 49/26, Art. 8"
     sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY]
     status: unverified
-    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
+    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue). The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
 
   # --- Scope and roles ---
   - id: L-09
@@ -244,13 +251,13 @@ claims:
     sources: [S-EDPB-ART3]
     status: verified
   - id: L-12
-    claim: "Whether CV ranking or attendance tracking for EU clients counts as monitoring behaviour under Art. 3(2)(b), which would bind the company directly."
-    citation: "GDPR Art. 3(2)(b); EDPB Guidelines 3/2018, section 2"
+    claim: "Whether the company is directly under the GDPR for EU client work: through its client's offer of services to people in the EU (Art. 3(2)(a)), for example job applicants, or through monitoring behaviour (Art. 3(2)(b)), for example CV ranking or attendance tracking."
+    citation: "GDPR Art. 3(2); EDPB Guidelines 3/2018, section 2, examples 15, 16 and 19 to 21"
     sources: [S-GDPR, S-EDPB-ART3]
     status: open
-    note: "The answer changes three things: direct processor duties, the need for an EU representative (Art. 27), and whether the 2021 transfer clauses can be used (L-15). Counsel to confirm."
+    note: "Example 15 treats an employer's own HR management and salary payment as neither an offer of services nor monitoring. Example 16 finds no targeting where CVs are uploaded to a platform open to everyone. The processor examples (19 to 21) all have controllers outside the EU, so it is also open whether they carry over to a client established in the EU. The answer decides direct processor duties, the need for an EU representative (L-13) and whether the 2021 transfer clauses fit (L-15). Counsel to confirm."
   - id: L-13
-    claim: "Where Art. 3(2) applies, a controller or processor outside the EU must appoint a representative in the EU, unless its processing is occasional, involves no large-scale special category data and is unlikely to result in a risk."
+    claim: "Where Art. 3(2) applies, a controller or processor outside the EU must appoint a representative in the EU, unless its processing is occasional, involves no large-scale special category or criminal conviction data and is unlikely to result in a risk."
     citation: "GDPR Art. 27(1), 27(2)"
     sources: [S-GDPR]
     status: verified
@@ -278,7 +285,7 @@ claims:
     citation: "EDPB Guidelines 05/2021, examples 1 to 3"
     sources: [S-EDPB-0521]
     status: verified
-    note: "Relevant to website leads."
+    note: "Relevant to website leads, with two limits: data disclosed through cookies is not treated as given directly (footnote 15), and passing the data on to a processor outside the EEA is a transfer if the company is itself under Art. 3(2) (example 2)."
   - id: L-18
     claim: "India has no EU adequacy decision, so an EU to India transfer needs Art. 46 safeguards or an Art. 49 derogation."
     citation: "GDPR Art. 45, 46, 49; Commission adequacy list"
@@ -322,9 +329,10 @@ claims:
     status: verified
   - id: L-25
     claim: "The high-risk requirements for Annex III systems apply from 2 December 2027, not 2 August 2026."
-    citation: "Regulation (EU) 2026/1744, amending AI Act Art. 113"
+    citation: "AI Act Art. 113, third paragraph, point (c)(i), as replaced by Regulation (EU) 2026/1744"
     sources: [S-AI1744]
     status: verified
+    note: "Systems already on the market before that date are covered only if their design changes significantly afterwards (Art. 111(2) as amended; public authority users have a separate rule). Art. 6(5) is outside the postponement."
   - id: L-26
     claim: "The AI Act also covers providers and deployers outside the EU where the system's output is used in the EU."
     citation: "AI Act Art. 2(1)(c)"
@@ -338,15 +346,15 @@ claims:
     citation: "G.S.R. 843(E), para (c); DPDP Rules 2025, Rule 1(4)"
     sources: [S-COMM, S-RULES, S-CORR]
     status: verified
-    note: "13 May 2027 is counted from the Gazette date. The corrigenda (G.S.R. 892(E)) change no date."
+    note: "Counted from the date printed on the Gazette. Its e-Gazette number and digital signature are dated 14 November 2025, so 14 May 2027 can be argued. The corrigenda (G.S.R. 892(E)) change no date."
   - id: L-28
     claim: "The idea of shortening the eighteen months to twelve has not become law."
-    citation: "Press reports from January 2026"
-    sources: []
+    citation: "Press report, January 2026"
+    sources: [S-PRESS]
     status: unverified
     note: "No amending notification was found in web searches. The Gazette itself was not searched exhaustively. Recheck before release."
   - id: L-29
-    claim: "The Removal of Difficulties Order makes two wording fixes: 'of a person with disability' in section 9(1), and 'data audit' in section 10(2)(c)(ii). It adds no duty, moves no date, and has been in force since publication on 6 October 2026."
+    claim: "The Removal of Difficulties Order makes two wording fixes: 'of a person with disability' in section 9(1), and 'data audit' in section 10(2)(c)(ii). It adds no duty, moves no date, and has been in force since publication on 6 October 2026 (the date printed on the Gazette; signed digitally on 7 October)."
     citation: "S.O. 5458(E), paras 1 and 2"
     sources: [S-ROD]
     status: verified
@@ -356,57 +364,68 @@ claims:
     citation: "DPDP Act s.17(1)(d)"
     sources: [S-DPDPA]
     status: verified
-    note: "This covers most of the EU client work. What is left is responsibility for compliance and reasonable security safeguards. The DPDP breach notice in section 8(6) is among the duties switched off."
+    note: "Covers most of the EU client work. Sections 8(1) and 8(5) stay in force but bind a Data Fiduciary, so they reach the company only where it holds that role. As a processor its duties come from the client contract (L-31). The breach notice in section 8(6) is among the duties switched off."
   - id: L-31
-    claim: "DPDP duties fall on the Data Fiduciary. No provision of the Act that mentions a Data Processor puts a duty directly on it; its duties come through the contract."
-    citation: "DPDP Act s.2(k), 8(1), 8(2), 8(5), 8(7), 11(1)"
+    claim: "As between a Data Fiduciary and its Data Processor, the Act puts the duties on the fiduciary. No provision that mentions a Data Processor places a duty directly on it; its duties come through the contract."
+    citation: "DPDP Act s.2(k), 6(6), 8(1), 8(2), 8(5), 8(7), 11(1)"
     sources: [S-DPDPA]
     status: verified
-    note: "Every mention of 'Data Processor' in the Act was read. This closes a point the GRC project left unverified (D-22)."
+    note: "This closes a point left unverified in S-GRC (D-22)."
   - id: L-32
-    claim: "Employment purposes are a legitimate use that needs no consent. The Act has no general legitimate-interests or contract ground."
-    citation: "DPDP Act s.4, 7, 7(i)"
-    sources: [S-DPDPA, S-GRC]
+    claim: "Processing needs consent or one of the legitimate uses listed in section 7. The list includes employment purposes (7(i)) and data a person volunteered for a stated purpose (7(a)). It has no general contract or legitimate-interests ground."
+    citation: "DPDP Act s.4(1), 7(a) to 7(i)"
+    sources: [S-DPDPA]
     status: verified
-    note: "Section 7(i) was read again on the check date. The statement that no other ground exists is reused from the GRC project (D-07, checked 2026-11-29). Whether 7(i) covers job applicants, who are not yet employees, is open: counsel to confirm."
+    note: "Whether 7(i) covers job applicants, who are not yet employees, is open: counsel to confirm."
   - id: L-33
-    claim: "On a personal data breach the Data Fiduciary must tell each affected person and the Board without delay, and give the Board a detailed report within 72 hours of becoming aware. There is no risk threshold."
-    citation: "DPDP Act s.8(6); Rule 7"
+    claim: "On a personal data breach the Data Fiduciary must tell each affected person and the Board without delay, and give the Board a detailed report within 72 hours of becoming aware, or within a longer period the Board allows on written request. There is no risk threshold."
+    citation: "DPDP Act s.8(6); Rule 7(1), 7(2)(a), 7(2)(b)"
     sources: [S-DPDPA, S-RULES]
     status: verified
     note: "Applies from 13 May 2027, and only where the company is the Data Fiduciary and section 17(1)(d) does not apply."
   - id: L-34
-    claim: "Personal data, traffic data and logs of processing must be kept for at least one year from the processing, then erased unless another law requires longer."
-    citation: "Rule 8(3)"
+    claim: "A Data Fiduciary must keep personal data, traffic data and logs of processing for at least one year from the processing, for the purposes in the Seventh Schedule, then erase them unless another law or a Government notification requires longer. It must make its processors keep them too."
+    citation: "Rule 8(3) and illustration, case 2"
     sources: [S-RULES]
     status: verified
-    note: "Can conflict with an erasure request. Whether it reaches EU client data despite section 17(1)(d) is open: counsel to confirm."
+    note: "Applies from 13 May 2027. Can conflict with an erasure request. Whether it reaches EU client data despite section 17(1)(d) is open: counsel to confirm."
   - id: L-35
-    claim: "The period a fiduciary publishes for answering grievances may not exceed ninety days. No response time is set for access, correction or erasure requests as such."
-    citation: "Rule 14"
+    claim: "Whether ninety days is a deadline for answering each grievance or only a cap on the period the fiduciary publishes."
+    citation: "Rule 14(3)"
     sources: [S-RULES]
     status: open
-    note: "The wording was read again and stays ambiguous: it can be read as a cap on the published period, not a deadline for each grievance. Same as D-15 in the GRC project."
+    note: "The wording was read again and stays ambiguous. Same as D-15 in S-GRC."
+  - id: L-43
+    claim: "Neither the Act nor Rule 14 sets a response time for access, correction or erasure requests as such."
+    citation: "DPDP Act s.11, 12; Rule 14"
+    sources: [S-DPDPA, S-RULES]
+    status: verified
+  - id: L-44
+    claim: "The rights of access, correction and erasure apply to processing the person consented to, or for which they volunteered the data under section 7(a). They are not given for processing under the other legitimate uses, such as employment (7(i))."
+    citation: "DPDP Act s.11(1), 12(1)"
+    sources: [S-DPDPA]
+    status: verified
+    note: "So a staff member's DPDP request depends on the ground used for that data. The GDPR has no such limit on access."
   - id: L-36
     claim: "No country has been restricted under section 16, and no Significant Data Fiduciary has been notified."
     citation: "DPDP Act s.10, 16"
     sources: []
     status: unverified
-    note: "Rests on web searches with no hits on 2026-12-28. Same position as D-20 in the GRC project."
+    note: "Rests on web searches with no hits on 2026-12-28. No official page states it. Same position as D-20 in S-GRC."
   - id: L-37
     claim: "Where consent was given before the Act commenced, a notice is due as soon as reasonably practicable. Which date counts as commencement is not stated."
     citation: "DPDP Act s.5(2)"
     sources: [S-DPDPA]
     status: open
-    note: "Text read again. Same as D-02 in the GRC project: 13 May 2027 is the most likely trigger."
+    note: "Text read again. Same as D-02 in S-GRC: 13 May 2027 is the most likely trigger."
 
   # --- Indian law in force today ---
   - id: L-38
-    claim: "A body corporate must report the listed cyber incidents, including data breaches and data leaks, to CERT-In within 6 hours of noticing them or being told of them. This applies to any entity, whatever its role in the processing."
-    citation: "CERT-In Directions 2022, para (ii) and Annexure I items xi and xii; FAQ 24 to 26"
+    claim: "Any entity that notices a listed cyber incident, or is told of one, must report it to CERT-In within 6 hours. Data breaches and data leaks are listed. The duty cannot be passed to another party by contract."
+    citation: "CERT-In Directions 2022, para (ii) and Annexure I items xi and xii; FAQ 13, 24 and 30"
     sources: [S-CERTIN, S-CERTFAQ]
     status: verified
-    note: "In force now. It runs beside the GDPR and contract clocks, including for EU client data."
+    note: "In force now, also when the company is only a processor. FAQ 30 narrows the 6 hours to severe incidents on public information infrastructure, data breaches or leaks, large-scale or frequent incidents, and incidents affecting human safety. The Directions themselves have no such filter. Missing details may follow later."
   - id: L-39
     claim: "Logs of ICT systems must be kept for a rolling 180 days within Indian jurisdiction. The FAQ says copies may be held abroad if they can be produced to CERT-In in reasonable time."
     citation: "CERT-In Directions 2022, para (iv); FAQ 35"
@@ -417,12 +436,12 @@ claims:
     citation: "DPDP Act s.44(2)(a); G.S.R. 843(E), para (c)"
     sources: [S-DPDPA, S-COMM, S-GRC]
     status: unverified
-    note: "That section 43A is omitted only from 13 May 2027 is verified. The 2011 rules were read by the GRC project in a copy on a non-official site. The brief did not list this law; it matters for staff data today."
+    note: "That section 43A is omitted only from 13 May 2027 is verified. The 2011 rules were read for S-GRC in a copy on a non-official site. This matters for staff data today."
 
   # --- Standard ---
   - id: L-41
     claim: "ISO/IEC 27701:2025 (edition 2, October 2025) replaces the 2019 edition and can be used without ISO/IEC 27001."
-    citation: "ISO standard page; foreword of the 2025 edition"
+    citation: "ISO standard page (stand-alone use, edition); foreword in the preview (replacement of the 2019 edition)"
     sources: [S-ISO, S-ISO-TOC]
     status: verified
   - id: L-42
@@ -433,7 +452,7 @@ claims:
     note: "Not found in a free official source. The preview gives clause titles 4 to 10 and annex titles only: Annex A (normative) controls, Annex B (normative) guidance, Annex D mapping to the GDPR, Annex F correspondence with the 2019 edition. Map at clause level unless a copy is bought."
 
 similar_projects:
-  # Found by GitHub search on 2026-12-28. READMEs read, code and documents not reviewed. Nothing copied.
+  # Found by GitHub search on 2026-12-28. Only the opening part of each README and the licence field were read. Code and documents were not reviewed. Nothing copied.
   - repo: "Andrea1864/gdpr-ropa-fintech"
     url: "https://github.com/Andrea1864/gdpr-ropa-fintech"
     what: "Excel RoPA for a fictional payments company in Barcelona, with vendor and DPIA registers."
