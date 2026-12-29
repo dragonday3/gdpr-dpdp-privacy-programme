@@ -13,16 +13,16 @@ Numbers from the records, generated from the data files:
 <!-- counts:start -->
 | What | Number |
 |---|---|
-| Activities with a record | 12 |
-| of these: controller / processor / role open | 6 / 4 / 2 |
+| Activities with a record | 13 |
+| of these: controller / processor / role open | 7 / 4 / 2 |
 | Data map entries | 20 |
-| Data map entries that no activity covers | 1 |
+| Data map entries that no activity covers | 0 |
 | Activities where the facts show no GDPR basis for all or part of the processing, or in one branch | 4 |
 | The same for a DPDP ground, which is needed from 13 May 2027 (L-27) | 6 |
-| Activities with no retention period, or none recorded | 6 |
+| Activities with no retention period, or none recorded | 7 |
 | Transfers out of the EU: no safeguard shown / open / facts only | 1 / 2 / 2 |
-| Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity | 9 / 1 / 2 |
-| Record needed under the signed Omnibus IV text, not in force: yes / depends / GDPR does not cover the activity | 0 / 10 / 2 |
+| Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity | 10 / 1 / 2 |
+| Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / GDPR does not cover the activity | 0 / 11 / 2 |
 
 <!-- counts:end -->
 

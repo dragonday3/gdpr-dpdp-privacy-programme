@@ -1,4 +1,4 @@
-# Company profile, v1.1. Version 1 was written before any assessment.
+# Company profile, v1.2. Version 1 was written before any assessment.
 #
 # FICTIONAL COMPANY. PORTFOLIO EXERCISE. NOT LEGAL ADVICE.
 # The company, its clients, its vendors and every fact below are invented.
@@ -10,7 +10,7 @@
 # Changes after this version go in the changelog at the end, with a date and a reason.
 
 meta:
-  version: "1.1"
+  version: "1.2"
   date: 2026-12-29
 
 company:
@@ -115,11 +115,13 @@ systems:
   - {id: SYS-08, name: "Model tuning workspace (used March to September 2025)", location: "Mumbai", holds: "Copies of about 38,000 CVs with hiring outcomes, and the earlier model; current contents not recorded", vendor: V-01}
 
 # Invented companies, described by service only. Each has the same fields. "silent" means the
-# contract says nothing about the point.
+# contract says nothing about the point. dpf: whether a US company is on the EU-US Data Privacy
+# Framework list (Listed, Not listed or Not recorded).
 vendors:
   - id: V-01
     service: "Cloud hosting"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "Germany, India"
     receives: "All production data"
     contract: "Provider's standard data processing agreement, accepted online"
@@ -131,6 +133,7 @@ vendors:
   - id: V-02
     service: "CV reading: turns an uploaded CV into text and fields"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "United States"
     receives: "Every CV uploaded by applicants of all clients"
     contract: "Data processing agreement signed in 2023, with transfer clauses"
@@ -142,6 +145,7 @@ vendors:
   - id: V-03
     service: "Support desk"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "United States"
     receives: "Tickets, screenshots and files, some showing client employees or applicants"
     contract: "Provider's standard data processing agreement, accepted online, with transfer clauses"
@@ -153,6 +157,7 @@ vendors:
   - id: V-04
     service: "Sales and marketing system, with website cookies"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "Ireland"
     receives: "Leads, client contacts, website visits"
     contract: "Provider's standard data processing agreement, accepted online"
@@ -164,6 +169,7 @@ vendors:
   - id: V-05
     service: "Office suite"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "India, Singapore"
     receives: "Email and documents"
     contract: "Provider's standard data processing agreement, accepted online"
@@ -186,6 +192,7 @@ vendors:
   - id: V-07
     service: "Error monitoring"
     based: "United States"
+    dpf: "Not recorded"
     processes_in: "United States"
     receives: "Error reports from both production regions"
     contract: "Provider's terms of service, accepted online by an engineer in 2024. The company holds no data processing agreement with it."
@@ -235,6 +242,7 @@ activities:
   - {id: A-10, name: "Sales leads and marketing email", role: controller, reason: "The company decides whom to contact and why.", facts: [P-003, P-029, P-031, P-032]}
   - {id: A-11, name: "Website analytics and marketing cookies", role: controller, reason: "The company chose the cookies. Whether V-04 is a controller too, for its own statistics, is to be tested.", facts: [P-033]}
   - {id: A-12, name: "Access logs and error reports", role: controller, reason: "The company decides what to log to keep its service safe and working. The part that shows client data is to be tested.", facts: [P-018, P-020]}
+  - {id: A-13, name: "Handling people's requests about their data", role: controller, reason: "The company answers requests about data it holds for its own purposes. Whether forwarding a request to a client is processor work for that client is to be tested.", facts: [P-030, P-036]}
 
 open_questions:
   - id: Q-01
@@ -253,10 +261,10 @@ open_questions:
     facts: [P-010, P-011, P-012, P-013, P-014, P-015, P-040]
     handling: "Facts only in this version. No conclusion is drawn here."
   - id: Q-03
-    question: "Does GDPR Art. 3 bind the company for what it does for itself with people in the EU: client contacts, sales leads, website visitors and users whose actions are logged?"
-    activities: [A-07, A-10, A-11, A-12]
+    question: "Does GDPR Art. 3 bind the company for what it does for itself with people in the EU: client contacts, sales leads, website visitors, users whose actions are logged and people who send requests?"
+    activities: [A-07, A-10, A-11, A-12, A-13]
     claims: [L-09, L-13, L-17]
-    facts: [P-002, P-003, P-018, P-020, P-032, P-033]
+    facts: [P-002, P-003, P-018, P-020, P-030, P-032, P-033]
     branches:
       - {if: "Not bound", then: "The GDPR does not apply to that activity. Only Indian law is left to consider."}
       - {if: "Bound, through offering services (Art. 3(2)(a)) or monitoring (Art. 3(2)(b))", then: "The company has a controller's full duties for it, and needs an EU representative unless Art. 27(2) applies."}
@@ -264,3 +272,5 @@ open_questions:
 
 changelog:
   - {date: 2026-12-29, version: "1.1", change: "A-12 (access logs and error reports) added to Q-03, with P-018 and P-020.", reason: "The records need an answer on Art. 3 for every controller activity, and logs and error reports also cover users at EU clients. No fact was changed."}
+  - {date: 2026-12-29, version: "1.2", change: "Activity A-13 (handling people's requests) added, and linked to Q-03.", reason: "P-030 describes the work, but no activity covered it, so the data map had an entry without a record."}
+  - {date: 2026-12-29, version: "1.2", change: "Field dpf added for the six US-based vendors, with the same value for all: not recorded.", reason: "The EU-US Data Privacy Framework can cover a transfer to a listed company. The profile said nothing about it."}

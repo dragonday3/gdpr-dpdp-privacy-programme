@@ -11,6 +11,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | Germany, India |
 | Receives | All production data |
 | Contract | Provider's standard data processing agreement, accepted online |
@@ -26,6 +27,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | United States |
 | Receives | Every CV uploaded by applicants of all clients |
 | Contract | Data processing agreement signed in 2023, with transfer clauses |
@@ -41,6 +43,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | United States |
 | Receives | Tickets, screenshots and files, some showing client employees or applicants |
 | Contract | Provider's standard data processing agreement, accepted online, with transfer clauses |
@@ -56,6 +59,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | Ireland |
 | Receives | Leads, client contacts, website visits |
 | Contract | Provider's standard data processing agreement, accepted online |
@@ -71,6 +75,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | India, Singapore |
 | Receives | Email and documents |
 | Contract | Provider's standard data processing agreement, accepted online |
@@ -79,13 +84,14 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Deletion | Within 180 days of the contract end |
 | Security evidence held | ISO/IEC 27001 and SOC 2 reports from 2026, covering the service used |
 | Other | Nothing recorded |
-| Used for | A-08, A-09 |
+| Used for | A-08, A-09, A-13 |
 
 ## V-06 Payroll bureau
 
 | Field | Fact |
 |---|---|
 | Based in | Ahmedabad |
+| On the EU-US Data Privacy Framework list | Not a US company |
 | Processes in | India |
 | Receives | Pay, PAN, bank account and leave days of the company's own staff |
 | Contract | Engagement letter with a confidentiality sentence |
@@ -101,6 +107,7 @@ Facts copied from the [company profile](../data/profile.yml), in the same fields
 | Field | Fact |
 |---|---|
 | Based in | United States |
+| On the EU-US Data Privacy Framework list | Not recorded |
 | Processes in | United States |
 | Receives | Error reports from both production regions |
 | Contract | Provider's terms of service, accepted online by an engineer in 2024. The company holds no data processing agreement with it. |

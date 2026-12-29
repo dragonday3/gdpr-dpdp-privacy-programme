@@ -143,13 +143,13 @@ entries:
     note: ""
   - id: M-15
     places: [SYS-06]
-    activities: []
+    activities: [A-13]
     people: "People who ask about their data"
     data: ["requests sent by email"]
     health: false
     facts: [P-030]
     flows: [DF-14]
-    note: "The profile has no activity for handling requests, so there is no record for it either."
+    note: "What the requests contain is not recorded."
   - id: M-16
     places: [SYS-01, SYS-02]
     activities: [A-12]

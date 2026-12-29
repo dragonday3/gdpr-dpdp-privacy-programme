@@ -70,7 +70,7 @@ Location: India and Singapore. Vendor: V-05.
 |---|---|---|---|---|---|
 | M-13 | The company's staff | pay, PAN, bank account, leave days | not listed | A-08 | Monthly spreadsheet, sent by email. How long the sent copies are kept is not recorded. |
 | M-14 | Applicants to the company | applications sent by email | not listed | A-09 |  |
-| M-15 | People who ask about their data | requests sent by email | not listed | none | The profile has no activity for handling requests, so there is no record for it either. |
+| M-15 | People who ask about their data | requests sent by email | not listed | A-13 | What the requests contain is not recorded. |
 
 ## SYS-07 Error monitoring
 

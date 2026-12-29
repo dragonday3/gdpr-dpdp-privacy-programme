@@ -52,6 +52,26 @@ sources:
     url: "https://eur-lex.europa.eu/oj/daily-view/L-series/default.html?ojDate=28122026"
     official: true
     read: page
+  - id: S-REG2835
+    title: "Regulation (EU) 2026/2835 (Omnibus IV), Official Journal L, 29 December 2026"
+    url: "http://data.europa.eu/eli/reg/2026/2835/oj"
+    official: true
+    read: sections
+  - id: S-DPF
+    title: "Implementing Decision (EU) 2023/1795, EU-US Data Privacy Framework"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023D1795"
+    official: true
+    read: sections
+  - id: S-LATOMBE
+    title: "Publications Office records for T-553/23 and C-703/25 P (titles and dates)"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025CN0703"
+    official: true
+    read: excerpt
+  - id: S-EDPB-FTC
+    title: "EDPB letter to the Commission on Trump v. Slaughter, 31 July 2026"
+    url: "https://www.edpb.europa.eu/system/files/2026-08/edpb_letter_20260731_us_supremecourt_judgment_trump_v_slaughter_en.pdf"
+    official: true
+    read: full_text_searched
   - id: S-CELLAR
     title: "Publications Office SPARQL endpoint, query for EU acts dated 16 December 2026"
     url: "https://publications.europa.eu/webapi/rdf/sparql"
@@ -289,23 +309,25 @@ claims:
     status: verified
     note: "An HR software company of about 60 staff processes regularly and holds sick-leave data, so the exemption does not help it for processing the GDPR covers."
   - id: L-06
-    claim: "The Omnibus IV regulation has been adopted (Parliament 24 November 2026, Council 11 December 2026) and signed (16 December 2026)."
-    citation: "2025/0130(COD)"
-    sources: [S-OEIL-130, S-EURLEX-130]
+    claim: "The Omnibus IV regulation was adopted (Parliament 24 November 2026, Council 11 December 2026), signed on 16 December 2026 and published on 29 December 2026 as Regulation (EU) 2026/2835."
+    citation: "2025/0130(COD); OJ L, 2026/2835, 29.12.2026"
+    sources: [S-OEIL-130, S-EURLEX-130, S-REG2835]
+    checked: 2026-12-29
     status: verified
   - id: L-07
     claim: "It replaces Art. 30(5): below 1,000 staff, records are required only for a specific activity that is likely to result in a high risk (Art. 35), or that is a core activity requiring a DPO under Art. 37(1)(b) or (c)."
-    citation: "PE-CONS 49/26, Art. 1(2) and recitals 10 to 13"
-    sources: [S-PECONS49]
-    status: verified
-    note: "Recital 12: special category data needed for employment law duties is not, as such, a reason to keep a record."
-  - id: L-08
-    claim: "The Omnibus IV regulation is not yet in force. It enters into force on the twentieth day after publication in the Official Journal, and no publication had been found by 2026-12-29."
-    citation: "PE-CONS 49/26, Art. 8"
-    sources: [S-PECONS49, S-OEIL-130, S-OJ-DAILY, S-CELLAR]
+    citation: "Regulation (EU) 2026/2835, point (2) of the article amending Regulation 2016/679"
+    sources: [S-REG2835, S-PECONS49]
     checked: 2026-12-29
-    status: unverified
-    note: "The entry-into-force rule is verified. Non-publication rests on Parliament's file ('awaiting publication in Official Journal') and on finding no entry in the daily views (the page for 24 December showed the 23 December issue, and the one for 29 December the 28 December issue). On 2026-12-29 the file was unchanged, and no title among the acts dated 16 December in a Publications Office query mentions Regulation 2016/679. The sister directive, (EU) 2026/2824, appeared on 22 December 2026, so this one may follow at any time."
+    status: verified
+    note: "The published wording matches the signed text. Recital 12 of the signed text: special category data needed for employment law duties is not, as such, a reason to keep a record."
+  - id: L-08
+    claim: "The new Art. 30(5) applies from 18 January 2027. Until then the version in L-05 applies."
+    citation: "Regulation (EU) 2026/2835, final article (twentieth day after publication)"
+    sources: [S-REG2835, S-CELLAR]
+    checked: 2026-12-29
+    status: verified
+    note: "The Publications Office data gives the same date. An earlier check on 29 December 2026 did not find the publication of that day."
 
   # --- Scope and roles ---
   - id: L-09
@@ -529,6 +551,46 @@ claims:
     sources: [S-SCC914]
     status: verified
 
+  - id: L-67
+    claim: "Transfers to a US company need no further safeguard if the company is on the EU-US Data Privacy Framework list. The adequacy decision is in force."
+    citation: "Decision (EU) 2023/1795, Art. 1; Commission adequacy list"
+    sources: [S-DPF, S-ADEQ]
+    checked: 2026-12-29
+    status: verified
+    note: "To cover data about employees, the company must commit to cooperate with the EU authorities for that data (Annex I). A processor contract under Art. 28 is still needed."
+  - id: L-68
+    claim: "The General Court dismissed the action against that decision on 3 September 2025. The claimant appealed on 31 October 2025. On 31 July 2026 the EDPB asked the Commission to assess whether a US Supreme Court ruling on the Federal Trade Commission affects it."
+    citation: "T-553/23, Latombe v Commission; C-703/25 P; EDPB letter of 31 July 2026"
+    sources: [S-LATOMBE, S-EDPB-FTC]
+    checked: 2026-12-29
+    status: verified
+    note: "For the two cases only the official titles and dates were read, not the judgment."
+  - id: L-69
+    claim: "No judgment in the appeal, and no suspension or repeal of the decision, has been found."
+    citation: "C-703/25 P"
+    sources: [S-LATOMBE, S-ADEQ]
+    checked: 2026-12-29
+    status: unverified
+    note: "Rests on a Publications Office query and web searches on the check date. An appeal alone does not suspend the decision. Recheck before release."
+  - id: L-70
+    claim: "An importer under Module Two may pass the data to a third party only on the exporter's documented instructions. If the third party is outside the EU, it must also be bound by the clauses, or be covered by an adequacy decision or other Art. 46 or 47 safeguards. There are narrow exceptions for legal claims and vital interests."
+    citation: "Decision (EU) 2021/914, Annex, clause 8.8 of Module Two"
+    sources: [S-SCC914]
+    checked: 2026-12-29
+    status: verified
+  - id: L-71
+    claim: "For a sub-processor the importer needs the exporter's authorisation and a written contract with, in substance, the same duties. Meeting this also meets clause 8.8."
+    citation: "Decision (EU) 2021/914, Annex, clause 9(a) and 9(b) of Module Two"
+    sources: [S-SCC914]
+    checked: 2026-12-29
+    status: verified
+  - id: L-72
+    claim: "A processor's contract must make it help the controller answer people's requests."
+    citation: "GDPR Art. 28(3)(e)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+
   # --- CV ranking ---
   - id: L-20
     claim: "A DPIA is required where processing is likely to result in a high risk, in particular for systematic and extensive evaluation of people by automated means on which significant decisions are based. The duty is the controller's; the processor assists."
@@ -716,3 +778,7 @@ similar_projects:
   - repo: "mukul975/Privacy-Data-Protection-Skills"
     url: "https://github.com/mukul975/Privacy-Data-Protection-Skills"
     what: "Privacy procedures written for AI agents, including the DPDP Act. Apache-2.0."
+
+changelog:
+  - {date: 2026-12-29, change: "L-06 to L-08 updated: Omnibus IV is published and has a start date.", reason: "Published on 29 December 2026. The version before this one said it was not found."}
+  - {date: 2026-12-29, change: "L-67 to L-72 added: Data Privacy Framework, onward transfers, sub-processors and help with requests.", reason: "The transfer records left out the framework and the onward transfer rule."}

@@ -67,7 +67,7 @@ def counts(d) -> list[tuple[str, int]]:
         ("Activities with no retention period, or none recorded", sum(r["retention"]["status"] in {"none", "not_recorded"} for r in recs)),
         ("Transfers out of the EU: no safeguard shown / open / facts only", " / ".join(str(sum(t["status"] == g for t in d["records"]["transfers"])) for g in GUARD)),
         ("Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity", tally(recs, "today")),
-        ("Record needed under the signed Omnibus IV text, not in force: yes / depends / GDPR does not cover the activity", tally(recs, "omnibus")),
+        ("Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / GDPR does not cover the activity", tally(recs, "omnibus")),
     ]
 
 
@@ -101,10 +101,10 @@ def records_page(d) -> str:
     out += "One record per activity. The company has recorded no legal basis itself (P-036 says it has no record at all), so \"possible\" means a basis that could fit and still has to be tested. Nothing has been filled in where the facts are silent. The DPDP duties start on 13 May 2027 (L-27), so a missing DPDP ground is something to fix before then. Source: [`data/records.yml`](../data/records.yml).\n\n"
     out += "## Counts\n\n" + table(["What", "Number"], counts(d))
     out += "## Open questions the records depend on\n\n" + table(["ID", "Question", "Handling"], [[q["id"], q["question"], q["handling"]] for q in p["open_questions"]])
-    out += "## Overview\n\n" + table(["ID", "Activity", "Role", "GDPR basis", "DPDP ground", "Retention", "Record needed today", "Under Omnibus IV"],
+    out += "## Overview\n\n" + table(["ID", "Activity", "Role", "GDPR basis", "DPDP ground", "Retention", "Record needed today", "From 18 January 2027"],
                                       [[a["id"], a["name"], ROLE[a["role"]], basis(recs[a["id"]], "gdpr"), basis(recs[a["id"]], "dpdp"), KEEP[recs[a["id"]]["retention"]["status"]],
                                         ANSWER[recs[a["id"]]["today"]["answer"]], ANSWER[recs[a["id"]]["omnibus"]["answer"]]] for a in p["activities"]])
-    out += "**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). \"Today\" is Art. 30(5) in force (L-05). \"Omnibus IV\" is the signed text (L-07). It is not in force, and no publication was found (L-08, unverified). \"Depends\" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.\n\n"
+    out += "**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). \"Today\" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). \"Depends\" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.\n\n"
     out += "**A contract can require records too.** The transfer clauses signed with most EU clients make the company document its processing for them, whatever Art. 30(5) says (L-48).\n\n"
     out += "## The same for every record\n\n"
     out += table(["Field", "Content"], [
@@ -132,7 +132,7 @@ def records_page(d) -> str:
         rows += [["Retention", f"{KEEP[r['retention']['status']]}. {fill(d, r['retention']['text'])}" + (f" ({', '.join(r['retention']['facts'])})" if r["retention"]["facts"] else "")],
                  ["Does the GDPR bind the company here?", "No, on these facts" if r["reach"] == "none" else f"Open, see {r['reach']}"],
                  ["Record needed today", f"{ANSWER[r['today']['answer']]}. {r['today']['why']}"],
-                 ["Record needed under Omnibus IV", f"{ANSWER[r['omnibus']['answer']]}. {r['omnibus']['why']}"],
+                 ["Record needed from 18 January 2027", f"{ANSWER[r['omnibus']['answer']]}. {r['omnibus']['why']}"],
                  ["Notes", " ".join(r["notes"])]]
         out += table(["Field", "Content"], rows)
         if "branches" in r:
@@ -144,20 +144,23 @@ def records_page(d) -> str:
                 ["GDPR basis"] + [f"{BASIS[x['gdpr']['status']]}. {x['gdpr']['text']}" for x in b],
                 ["DPDP ground"] + [f"{BASIS[x['dpdp']['status']]}. {x['dpdp']['text']}" for x in b],
                 ["What changes"] + [x["differs"] for x in b]])
-    contracts = {v["id"]: f"Contract: {v['contract']} ({v['id']})" for v in p["vendors"]}
-    out += "## Transfers out of the EU\n\n" + table(["ID", "What", "To", "Safeguard", "Detail"], [[t["id"], t["what"], t["to"], GUARD[t["status"]], fill(d, t["detail"]) if "detail" in t else contracts[t["vendor"]]] for t in transfers.values()])
+    facts = {v["id"]: f"Contract: {v['contract']}. On the Data Privacy Framework list: {v.get('dpf', 'not a US company').lower()}. ({v['id']})" for v in p["vendors"]}
+    out += "## Transfers out of the EU\n\nThe rules, for every row:\n\n"
+    out += "- A transfer to a US company on the EU-US Data Privacy Framework list is covered by an adequacy decision (L-67). The decision is under appeal (L-68, L-69).\n"
+    out += "- Where the transfer clauses bind the company as importer, it may pass data to a vendor only on the client's documented instructions. A vendor outside the EU must also be bound by the clauses or covered by another recognised safeguard (L-70, L-71).\n\n"
+    out += table(["ID", "What", "To", "Safeguard", "Detail"], [[t["id"], t["what"], t["to"], GUARD[t["status"]], fill(d, t["detail"]) if "detail" in t else facts[t["vendor"]]] for t in transfers.values()])
     return out.rstrip() + "\n"
 
 
 def vendors_page(d) -> str:
     p = d["profile"]
-    fields = [("based", "Based in"), ("processes_in", "Processes in"), ("receives", "Receives"), ("contract", "Contract"), ("subprocessors", "Sub-processors"),
+    fields = [("based", "Based in"), ("dpf", "On the EU-US Data Privacy Framework list"), ("processes_in", "Processes in"), ("receives", "Receives"), ("contract", "Contract"), ("subprocessors", "Sub-processors"),
               ("breach_notice", "Breach notice"), ("deletion", "Deletion"), ("security_evidence", "Security evidence held"), ("other", "Other")]
     out = "# Vendor data\n\n" + HEAD + "\nFacts copied from the [company profile](../data/profile.yml), in the same fields for every vendor. No vendor is rated here. \"Silent\" means the contract says nothing about the point.\n\n"
     for v in p["vendors"]:
         out += f"## {v['id']} {v['service']}\n\n"
         used = [a["id"] for a in p["activities"] if v["id"] in vendors_of(d, a["id"])]
-        out += table(["Field", "Fact"], [[label, "Silent" if v[k] == "silent" else v[k] or "Nothing recorded"] for k, label in fields] + [["Used for", ", ".join(used)]])
+        out += table(["Field", "Fact"], [[label, "Silent" if v.get(k) == "silent" else v.get(k, "Not a US company") or "Nothing recorded"] for k, label in fields] + [["Used for", ", ".join(used)]])
     return out.rstrip() + "\n"
 
 

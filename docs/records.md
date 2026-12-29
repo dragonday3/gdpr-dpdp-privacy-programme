@@ -10,16 +10,16 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 
 | What | Number |
 |---|---|
-| Activities with a record | 12 |
-| of these: controller / processor / role open | 6 / 4 / 2 |
+| Activities with a record | 13 |
+| of these: controller / processor / role open | 7 / 4 / 2 |
 | Data map entries | 20 |
-| Data map entries that no activity covers | 1 |
+| Data map entries that no activity covers | 0 |
 | Activities where the facts show no GDPR basis for all or part of the processing, or in one branch | 4 |
 | The same for a DPDP ground, which is needed from 13 May 2027 (L-27) | 6 |
-| Activities with no retention period, or none recorded | 6 |
+| Activities with no retention period, or none recorded | 7 |
 | Transfers out of the EU: no safeguard shown / open / facts only | 1 / 2 / 2 |
-| Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity | 9 / 1 / 2 |
-| Record needed under the signed Omnibus IV text, not in force: yes / depends / GDPR does not cover the activity | 0 / 10 / 2 |
+| Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity | 10 / 1 / 2 |
+| Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / GDPR does not cover the activity | 0 / 11 / 2 |
 
 ## Open questions the records depend on
 
@@ -27,11 +27,11 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 |---|---|---|
 | Q-01 | Does GDPR Art. 3 bind the company directly for its work for EU clients? | Tested per activity, because the answer can differ between them. Both branches are carried through the assessment. Counsel to confirm. |
 | Q-02 | In what role does the company act for CV ranking (A-04) and for the past tuning (A-05)? | Facts only in this version. No conclusion is drawn here. |
-| Q-03 | Does GDPR Art. 3 bind the company for what it does for itself with people in the EU: client contacts, sales leads, website visitors and users whose actions are logged? | Tested per activity. An open point is whether offering software to a company counts as offering a service to the person who answers for it. Counsel to confirm. |
+| Q-03 | Does GDPR Art. 3 bind the company for what it does for itself with people in the EU: client contacts, sales leads, website visitors, users whose actions are logged and people who send requests? | Tested per activity. An open point is whether offering software to a company counts as offering a service to the person who answers for it. Counsel to confirm. |
 
 ## Overview
 
-| ID | Activity | Role | GDPR basis | DPDP ground | Retention | Record needed today | Under Omnibus IV |
+| ID | Activity | Role | GDPR basis | DPDP ground | Retention | Record needed today | From 18 January 2027 |
 |---|---|---|---|---|---|---|---|
 | A-01 | Client employee records and attendance | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Depends |
 | A-02 | Client leave and sickness records | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Depends |
@@ -45,8 +45,9 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | A-10 | Sales leads and marketing email | Controller | None shown for part of it | None shown for part of it | None | Yes | Depends |
 | A-11 | Website analytics and marketing cookies | Controller | None shown | None shown | Not recorded | Yes | Depends |
 | A-12 | Access logs and error reports | Controller | Possible, not tested | None shown for part of it | Set | Yes | Depends |
+| A-13 | Handling people's requests about their data | Controller | Possible, not tested | Possible, not tested | Not recorded | Yes | Depends |
 
-**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). "Today" is Art. 30(5) in force (L-05). "Omnibus IV" is the signed text (L-07). It is not in force, and no publication was found (L-08, unverified). "Depends" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.
+**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). "Today" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). "Depends" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.
 
 **A contract can require records too.** The transfer clauses signed with most EU clients make the company document its processing for them, whatever Art. 30(5) says (L-48).
 
@@ -78,7 +79,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. Attendance records are also part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Attendance records are also part of the core service, so the data protection officer route has to be checked. |
 | Notes | National identifiers: Dutch and Irish law limit who may use a BSN or PPSN, and for what (L-62, L-63, L-64). Whether clients load them is not recorded. |
 
 ## A-02 Client leave and sickness records
@@ -97,7 +98,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional and includes health data. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. Health data for employment duties is not enough by itself (L-07). If it counts as large-scale core processing, the data protection officer route applies. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Health data for employment duties is not enough by itself (L-07). If it counts as large-scale core processing, the data protection officer route applies. |
 | Notes | Netherlands: an employer may not record the nature or cause of an illness (L-55). The free-text reason and the doctor's note can hold both. How many of the clients that kept these fields are Dutch is not recorded. Both countries have a law that lets employers process health data for certain duties (L-56, L-58). Ireland: in one case the authority said payroll needs absence dates, not the certificate (L-59). No wider Irish position was confirmed. |
 
 ## A-03 Job pages and applications for clients
@@ -116,7 +117,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Client can set it. Clients can set how long applications are kept. There is no default, so nothing is deleted unless the client sets a period. 8 of 17 EU recruitment clients and 1 of 11 Indian recruitment clients have. (P-028) After a client leaves, its data is deleted within 90 days; backups last 35 days. For the copy at V-02, see the vendor page. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. Applications are part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Applications are part of the core service, so the data protection officer route has to be checked. |
 | Notes | The job page does not name the company and shows a privacy notice only if the client added one (P-008). |
 
 ## A-04 CV ranking for clients
@@ -131,7 +132,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Scores in the production databases are deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for a client that stays, or for the ranking service's own copy. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. It is part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. It is part of the core service, so the data protection officer route has to be checked. |
 | Notes | Both versions of the record are shown and neither is preferred. The facts on who decides what are P-010 to P-012. |
 
 The record in each branch of Q-02:
@@ -156,7 +157,7 @@ The record in each branch of Q-02:
 | Retention | Not recorded. Whether the copy and the earlier model were deleted is not recorded. (P-040) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Depends. Yes if the copy still exists, because storing it is processing. If it was deleted, the record is only history. |
-| Record needed under Omnibus IV | Depends. Only if the copy still exists. Then it is needed if the screening finds a likely high risk, or if the data protection officer route applies. |
+| Record needed from 18 January 2027 | Depends. Only if the copy still exists. Then it is needed if the screening finds a likely high risk, or if the data protection officer route applies. |
 | Notes | Both versions of the record are shown and neither is preferred. The DPDP duties were not in force when the tuning took place (L-27). |
 
 The record in each branch of Q-02:
@@ -185,7 +186,7 @@ The record in each branch of Q-02:
 | Retention | None. Support tickets have no end date. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. Support opens the same data as the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Support opens the same data as the core service, so the data protection officer route has to be checked. |
 | Notes | Staff do not have to give a ticket number or reason when they open client data (P-042), so the record cannot show that each access served a client's request. |
 
 ## A-07 Contact details of client staff who use support or sign contracts
@@ -203,7 +204,7 @@ The record in each branch of Q-02:
 | Retention | None. Tickets have no end date. No period is recorded for client contacts. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity. |
 | Notes | These people have no privacy notice (P-031). |
 
 ## A-08 Own staff: employment, payroll, leave
@@ -221,7 +222,7 @@ The record in each branch of Q-02:
 | Retention | None. Records of former staff have no end date. No period is recorded for current staff. (P-029) |
 | Does the GDPR bind the company here? | No, on these facts |
 | Record needed today | GDPR does not cover it. The GDPR does not cover this activity. |
-| Record needed under Omnibus IV | GDPR does not cover it. The GDPR does not cover this activity. |
+| Record needed from 18 January 2027 | GDPR does not cover it. The GDPR does not cover this activity. |
 | Notes | The DPDP Act asks for no general record of processing (L-53, unverified). The entry is kept because requests, retention and breaches need it. The bureau's engagement letter is silent on sub-processors, breaches and deletion (V-06). Staff have no privacy notice (P-031). |
 
 ## A-09 Own hiring
@@ -239,7 +240,7 @@ The record in each branch of Q-02:
 | Retention | Partly set. Unsuccessful applications are deleted from the mailbox after 12 months. No period is recorded for other copies. (P-029) |
 | Does the GDPR bind the company here? | No, on these facts |
 | Record needed today | GDPR does not cover it. The GDPR does not cover this activity. |
-| Record needed under Omnibus IV | GDPR does not cover it. The GDPR does not cover this activity. |
+| Record needed from 18 January 2027 | GDPR does not cover it. The GDPR does not cover this activity. |
 | Notes | Applicants have no privacy notice (P-031). |
 
 ## A-10 Sales leads and marketing email
@@ -257,7 +258,7 @@ The record in each branch of Q-02:
 | Retention | None. Sales leads have no end date. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: marketing supports the business and is not its core activity. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: marketing supports the business and is not its core activity. |
 | Notes | The unsubscribe link works (P-032). That does not replace consent. The website notice covers website visitors only (P-031). The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile. |
 
 ## A-11 Website analytics and marketing cookies
@@ -275,7 +276,7 @@ The record in each branch of Q-02:
 | Retention | Not recorded. No period is recorded. |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: website statistics are not the core activity. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: website statistics are not the core activity. |
 | Notes | The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile. V-04 may use visit data for its own statistics. Whether that makes it a controller too is not tested. |
 
 ## A-12 Access logs and error reports
@@ -293,15 +294,38 @@ The record in each branch of Q-02:
 | Retention | Set. Logs are kept for 90 days. Error reports are deleted after 90 days, according to the terms of V-07. (P-020) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed under Omnibus IV | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: logging supports the service. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: logging supports the service. |
 | Notes | The log period is shorter than the 180 days CERT-In asks for (L-39), and than the one year due from 13 May 2027 (L-34). V-07 is not on the public list of sub-processors (P-026). |
 
+## A-13 Handling people's requests about their data
+
+| Field | Content |
+|---|---|
+| Role | Controller. The company answers requests about data it holds for its own purposes. Whether forwarding a request to a client is processor work for that client is to be tested. |
+| Purpose | Answer people's requests about their data, or forward them to the client |
+| People | People who ask about their data |
+| Data | requests sent by email (M-15) |
+| Vendors | V-05 Office suite |
+| Transfers out of the EU | None recorded |
+| GDPR basis | Possible, not tested. For the company's own data: a legal obligation, Art. 6(1)(c), where the GDPR binds it. Not tested yet. For forwarded requests: depends on whether that is processor work for the client. |
+| DPDP ground | Possible, not tested. Data the person gives voluntarily for a stated purpose, s.7(a), from 13 May 2027 (L-27, L-32). Not tested yet. |
+| Retention | Not recorded. No period is recorded. |
+| Does the GDPR bind the company here? | Open, see Q-03 |
+| Record needed today | Yes. Answering requests is a standing task, not an occasional one. How many arrive is not recorded. |
+| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity. |
+| Notes | Requests from clients' employees and applicants are forwarded to the client. Nobody counts requests or tracks dates (P-030). To be tested: a processor must help its controller answer requests (L-72), which would make forwarding processor work. No contract term on this is recorded in the profile. |
+
 ## Transfers out of the EU
+
+The rules, for every row:
+
+- A transfer to a US company on the EU-US Data Privacy Framework list is covered by an adequacy decision (L-67). The decision is under appeal (L-68, L-69).
+- Where the transfer clauses bind the company as importer, it may pass data to a vendor only on the client's documented instructions. A vendor outside the EU must also be bound by the clauses or covered by another recognised safeguard (L-70, L-71).
 
 | ID | What | To | Safeguard | Detail |
 |---|---|---|---|---|
 | TR-01 | Staff in Ahmedabad view data of EU clients held in Germany | India | Open | Viewing from India counts as a transfer (L-16). 19 of 26 EU clients signed the company's data processing agreement with the EU's 2021 transfer clauses, controller to processor, attached. 4 signed the client's own agreement, with the same clauses. The 3 oldest clients have only the terms of service. (P-022) No assessment of Indian law and practice is attached to the transfer clauses or on file. (P-023) The clauses can be used if the GDPR does not bind the company directly. If it does, they are not meant for this case (L-15), and no other safeguard is recorded. See Q-01. |
-| TR-02 | Uploaded CVs go to V-02 | United States | Facts only | Contract: Data processing agreement signed in 2023, with transfer clauses (V-02) |
-| TR-03 | Tickets, screenshots and files go to V-03 | United States | Facts only | Contract: Provider's standard data processing agreement, accepted online, with transfer clauses (V-03) |
-| TR-04 | Error reports go to V-07 | United States | None shown | The company holds no data processing agreement with V-07, and no other safeguard is recorded. |
+| TR-02 | Uploaded CVs go to V-02 | United States | Facts only | Contract: Data processing agreement signed in 2023, with transfer clauses. On the Data Privacy Framework list: not recorded. (V-02) |
+| TR-03 | Tickets, screenshots and files go to V-03 | United States | Facts only | Contract: Provider's standard data processing agreement, accepted online, with transfer clauses. On the Data Privacy Framework list: not recorded. (V-03) |
+| TR-04 | Error reports go to V-07 | United States | None shown | The company holds no data processing agreement with V-07, and no other safeguard is recorded. Whether V-07 takes part in the EU-US Data Privacy Framework is not recorded. If it does, the adequacy decision could cover the transfer (L-67), but the missing agreement would still be missing. |
 | TR-05 | CVs of EU clients were copied to the tuning workspace in Mumbai | India | Open | The signed clauses are for the company as a processor (P-022). Whether they reach this copy depends on Q-02, and whether they can be used at all depends on Q-01. |

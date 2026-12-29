@@ -60,6 +60,9 @@ def check(d: dict, files: dict[str, str]) -> list[str]:
         link(q, "facts", "P")
         link(q, "claims", "L")
         link(q, "activities", "A")
+    for v in profile["vendors"]:
+        if (v.get("dpf") in {"Listed", "Not listed", "Not recorded"}) != (v["based"] == "United States"):
+            errors.append(f"{v['id']}: dpf is for US-based vendors, and all of them need it")
     for s in profile["systems"]:
         link(s, "vendor", "V")
     for f in profile["flows"]:
