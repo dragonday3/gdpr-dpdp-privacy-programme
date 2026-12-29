@@ -72,6 +72,68 @@ sources:
     url: "https://www.edpb.europa.eu/system/files/2026-08/edpb_letter_20260731_us_supremecourt_judgment_trump_v_slaughter_en.pdf"
     official: true
     read: full_text_searched
+  - id: S-WP251
+    title: "Article 29 Working Party guidelines on automated decisions and profiling, WP 251 rev.01"
+    url: "https://ec.europa.eu/newsroom/article29/redirection/document/49826"
+    official: true
+    read: sections
+  - id: S-DUN
+    title: "CJEU C-203/22, Dun & Bradstreet Austria, judgment"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203"
+    official: true
+    read: excerpt
+  - id: S-META
+    title: "CJEU C-252/21, Meta Platforms, judgment"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0252"
+    official: true
+    read: excerpt
+  - id: S-EDPB-LI
+    title: "EDPB Guidelines 1/2024 on legitimate interests, version 1.0 for consultation"
+    url: "https://www.edpb.europa.eu/system/files/2024-10/edpb_guidelines_202401_legitimateinterest_en.pdf"
+    official: true
+    read: sections
+    note: "Whether a final version exists was not checked."
+  - id: S-EDPB-EEG
+    title: "EDPB Recommendations 02/2020 on the European Essential Guarantees"
+    url: "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_recommendations_202002_europeanessentialguaranteessurveillance_en.pdf"
+    official: true
+    read: sections
+  - id: S-EDPB-STUDY
+    title: "Government access to data in third countries, study written for the EDPB, November 2021"
+    url: "https://www.edpb.europa.eu/system/files/documents/2022-01/legalstudy_on_government_access_0.pdf"
+    official: true
+    read: sections
+    note: "The study says its views are those of its authors, not the EDPB."
+  - id: S-ITACT
+    title: "Information Technology Act 2000, India Code text as on 27 June 2025"
+    url: "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content"
+    official: true
+    read: sections
+  - id: S-BNSS
+    title: "Bharatiya Nagarik Suraksha Sanhita 2023, Gazette of India"
+    url: "https://egazette.gov.in/WriteReadData/2023/250884.pdf"
+    official: true
+    read: excerpt
+  - id: S-TELACT
+    title: "Telecommunications Act 2023, Gazette of India"
+    url: "https://egazette.gov.in/WriteReadData/2023/250880.pdf"
+    official: true
+    read: sections
+  - id: S-TELRULES
+    title: "G.S.R. 754(E), 6 December 2024, interception rules under the Telecommunications Act, Department of Telecommunications copy"
+    url: "https://eservices.dot.gov.in/sites/default/files/circular-notifications/procedures-and-safeguards-for-lawful-interception-of-messages-rules-2024.pdf"
+    official: true
+    read: full_text_searched
+  - id: S-PUTT
+    title: "Supreme Court of India, K.S. Puttaswamy v Union of India, 24 August 2017"
+    url: "https://api.sci.gov.in/supremecourt/2012/35071/35071_2012_Judgement_24-Aug-2017.pdf"
+    official: true
+    read: excerpt
+  - id: S-CONST
+    title: "Constitution of India, Legislative Department edition, May 2022"
+    url: "https://cdnbbsr.s3waas.gov.in/s380537a945c7aaa788ccfcdf1b99b5d8f/uploads/2023/05/2023050195.pdf"
+    official: true
+    read: excerpt
   - id: S-CELLAR
     title: "Publications Office SPARQL endpoint, query for EU acts dated 16 December 2026"
     url: "https://publications.europa.eu/webapi/rdf/sparql"
@@ -136,14 +198,13 @@ sources:
     title: "Dutch authority (AP), list of processing that needs a DPIA, Staatscourant 2019, 64418"
     url: "https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.html"
     official: true
-    read: not_read
-    note: "In Dutch. To be read for the screening in Phase 3."
+    read: full_text_searched
+    note: "In Dutch. Read in the original."
   - id: S-DPC-DPIA
-    title: "Irish authority (DPC), page on impact assessments"
-    url: "https://www.dataprotection.ie/en/organisations/know-your-obligations/data-protection-impact-assessments"
+    title: "Irish authority (DPC), list of processing that needs a DPIA, November 2018"
+    url: "https://www.dataprotection.ie/sites/default/files/uploads/2018-11/Data-Protection-Impact-Assessment.pdf"
     official: true
-    read: not_read
-    note: "The authority's own list still has to be located."
+    read: full_text_searched
   - id: S-AIACT
     title: "Regulation (EU) 2024/1689 (AI Act), text as first published"
     url: "http://publications.europa.eu/resource/celex/32024R1689"
@@ -194,8 +255,8 @@ sources:
     title: "EDPB Recommendations 01/2020 on supplementary measures for transfers, version 2.0"
     url: "https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf"
     official: true
-    read: not_read
-    note: "Downloaded, to be read for the transfer impact assessment in Phase 3."
+    read: sections
+    note: "Read for steps 1 to 6 and Use Case 7. Annex 2 was read in part."
   - id: S-WP248
     title: "Article 29 Working Party guidelines on DPIA, WP 248 rev.01"
     url: "https://ec.europa.eu/newsroom/article29/items/611236"
@@ -591,9 +652,207 @@ claims:
     checked: 2026-12-29
     status: verified
 
+  # --- Impact assessment and legitimate interests ---
+  - id: L-73
+    claim: "The Dutch list of processing that needs a DPIA includes large-scale health data (7), large-scale or systematic monitoring of employees (11), profiling that evaluates people systematically and extensively, such as their job performance (15), and large-scale observation of behaviour, including for online behavioural advertising (16). The list is not exhaustive."
+    citation: "Staatscourant 2019, 64418, items 7, 11, 15, 16"
+    sources: [S-AP-DPIA]
+    checked: 2026-12-29
+    status: verified
+    note: "Own translation from Dutch."
+  - id: L-74
+    claim: "The Irish list includes large-scale use for a new purpose (1), profiling or algorithms that decide access to services or have legal or similar effects (3), systematic tracking of behaviour (4), large-scale profiling (5), indirectly obtained data where transparency duties are not met (8), linking datasets for profiling (9) and large-scale processing where the Irish Act of 2018 asks for suitable and specific measures (10). It applies where a screening shows a likely high risk."
+    citation: "DPC list of November 2018, items 1, 3, 4, 5, 8, 9, 10"
+    sources: [S-DPC-DPIA]
+    checked: 2026-12-29
+    status: verified
+    note: "Whether the DPC has replaced the 2018 list was not checked."
+  - id: L-75
+    claim: "Human involvement counts only if it is meaningful: by someone with the authority and competence to change the decision, looking at all relevant data. E-recruiting without any human intervention is the GDPR's own example of a significant automated decision."
+    citation: "WP 251 rev.01, section IV.A; GDPR recital 71"
+    sources: [S-WP251, S-GDPR]
+    checked: 2026-12-29
+    status: verified
+  - id: L-76
+    claim: "A person subject to an automated decision under Art. 22(1) can require the controller to explain the procedure and principles actually applied to their data, in a clear form. A claim of trade secrets goes to the authority or court to weigh."
+    citation: "CJEU C-203/22, operative part; GDPR Art. 15(1)(h)"
+    sources: [S-DUN, S-GDPR]
+    checked: 2026-12-29
+    status: verified
+  - id: L-77
+    claim: "The controller must tell people about automated decisions, the logic involved and the consequences, at least where Art. 22(1) or (4) applies."
+    citation: "GDPR Art. 13(2)(f), 14(2)(g)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+  - id: L-78
+    claim: "A product provider may write a DPIA about its product. It can inform the DPIA of the controller that uses the product, but does not replace it."
+    citation: "WP 248 rev.01, section III.A"
+    sources: [S-WP248]
+    checked: 2026-12-29
+    status: verified
+  - id: L-79
+    claim: "Automated decisions under Art. 22(1) are allowed only if necessary for a contract with the person, authorised by law, or based on explicit consent. In the first and last case the person must at least be able to get human intervention, give their view and contest the decision."
+    citation: "GDPR Art. 22(2), 22(3)"
+    sources: [S-GDPR]
+    checked: 2026-12-29
+    status: verified
+  - id: L-80
+    claim: "Legitimate interests needs three things: a legitimate interest, processing that is strictly necessary for it, and a balance that does not favour the person. The person must be told which interest is pursued when the data is collected."
+    citation: "GDPR Art. 6(1)(f), 13(1)(d); CJEU C-252/21; EDPB Guidelines 1/2024, executive summary and para. 29"
+    sources: [S-GDPR, S-META, S-EDPB-LI]
+    checked: 2026-12-29
+    status: verified
+    note: "The guidelines are cited in their consultation version."
+  - id: L-81
+    claim: "Keeping a network and its information secure can be a legitimate interest, as far as the processing is strictly necessary and proportionate."
+    citation: "GDPR recital 49; EDPB Guidelines 1/2024, paras. 126 and 127"
+    sources: [S-GDPR, S-EDPB-LI]
+    checked: 2026-12-29
+    status: verified
+  - id: L-82
+    claim: "The DPDP Act requires an impact assessment only from a Significant Data Fiduciary."
+    citation: "DPDP Act s.10(2)(c)(i)"
+    sources: [S-DPDPA]
+    checked: 2026-12-29
+    status: verified
+
+  # --- Government access in India ---
+  - id: L-83
+    claim: "The EDPB sets six steps: know the transfer, identify the transfer tool, assess law and practice, add measures, take formal steps, review. If the law is a problem, the exporter can stop, add measures, or document in detail why the law will not be applied to this data in practice."
+    citation: "EDPB Recommendations 01/2020, v2.0, paras. 8 to 68, in particular 43.3"
+    sources: [S-EDPB-0120]
+    checked: 2026-12-29
+    status: verified
+  - id: L-84
+    claim: "Where staff in a third country read data in the clear, and authorities there can go beyond what is necessary and proportionate in practice, the EDPB knows no technical measure that works. Contracts alone do not bind an authority."
+    citation: "EDPB Recommendations 01/2020, v2.0, paras. 53, 96 and 97"
+    sources: [S-EDPB-0120]
+    checked: 2026-12-29
+    status: verified
+  - id: L-85
+    claim: "An importer's own record of no requests can be used, but is never decisive by itself."
+    citation: "EDPB Recommendations 01/2020, v2.0, para. 47"
+    sources: [S-EDPB-0120]
+    checked: 2026-12-29
+    status: verified
+  - id: L-86
+    claim: "The four essential guarantees are: clear and accessible rules; necessity and proportionality; independent oversight; effective remedies."
+    citation: "EDPB Recommendations 02/2020"
+    sources: [S-EDPB-EEG]
+    checked: 2026-12-29
+    status: verified
+  - id: L-87
+    claim: "Both sides warrant that they have no reason to believe local law stops the importer from keeping to the clauses, and document the assessment. The importer must report requests from authorities, check whether they are lawful, challenge them where there are grounds, and give as little as possible."
+    citation: "Decision (EU) 2021/914, Annex, clauses 14 and 15 of Module Two"
+    sources: [S-SCC914]
+    checked: 2026-12-29
+    status: verified
+  - id: L-88
+    claim: "The central or a state government, or an officer it authorises, can order any agency to intercept, monitor or decrypt information in any computer resource. Grounds include security of the State, public order and the investigation of any offence. The person in charge of the computer must help, or faces up to seven years in prison. Reasons must be recorded in writing."
+    citation: "IT Act s.69"
+    sources: [S-ITACT]
+    checked: 2026-12-29
+    status: verified
+    note: "The section names no judge and no duty to tell the person."
+  - id: L-89
+    claim: "For cyber security, an authorised agency can collect traffic data from any computer resource, and CERT-In can call for information from any body corporate."
+    citation: "IT Act s.69B, 70B(6)"
+    sources: [S-ITACT]
+    checked: 2026-12-29
+    status: verified
+  - id: L-90
+    claim: "Orders under section 69 are made by the home secretary of the union or the state, last up to 60 days and at most 180 days in all, and only if there is no other reasonable way. In unavoidable cases or emergencies senior officers can issue them, with authorisation before or after. A review committee of three senior officials can check the orders."
+    citation: "IT (Procedure and Safeguards for Interception, Monitoring and Decryption of Information) Rules, 2009"
+    sources: [S-EDPB-STUDY]
+    checked: 2026-12-29
+    status: unverified
+    note: "Taken from the 2021 study, which also reports criticism of the committee's workload and independence. No official copy of the rules could be opened."
+  - id: L-91
+    claim: "A court can summon, and the officer in charge of a police station can order in writing, any person to produce a document or electronic communication needed for an investigation."
+    citation: "BNSS 2023 s.94(1)"
+    sources: [S-BNSS]
+    checked: 2026-12-29
+    status: verified
+  - id: L-92
+    claim: "In a public emergency or for public safety, the government can order the interception of messages carried by a telecommunication service. Orders last up to 60 days and at most 180 days, and are reviewed by a committee of senior officials."
+    citation: "Telecommunications Act 2023 s.20(2); G.S.R. 754(E) of 2024, rules 3 and 5"
+    sources: [S-TELACT, S-TELRULES]
+    checked: 2026-12-29
+    status: verified
+    note: "The committee members are all officials of the executive."
+  - id: L-93
+    claim: "Whether the telecommunication rules reach the company's own service."
+    citation: "Telecommunications Act 2023 s.2, s.20"
+    sources: [S-TELACT]
+    checked: 2026-12-29
+    status: open
+    note: "It sells software and is not known to be a telecommunication provider. Counsel to confirm."
+  - id: L-94
+    claim: "The DPDP Act does not apply to state bodies the government notifies for security or public order, and the government can require information from any Data Fiduciary. Both start on 13 May 2027."
+    citation: "DPDP Act s.17(2)(a), s.36; G.S.R. 843(E)"
+    sources: [S-DPDPA, S-COMM]
+    checked: 2026-12-29
+    status: verified
+  - id: L-95
+    claim: "Privacy is a fundamental right in India. A restriction needs a law, a legitimate aim and proportionate means."
+    citation: "Puttaswamy (2017), lead opinion, paras. 180 and following; Constitution Art. 21"
+    sources: [S-PUTT, S-CONST]
+    checked: 2026-12-29
+    status: verified
+  - id: L-96
+    claim: "The Supreme Court and the High Courts can issue writs to enforce fundamental rights."
+    citation: "Constitution of India, Art. 32 and 226"
+    sources: [S-CONST]
+    checked: 2026-12-29
+    status: verified
+    note: "The edition read is from May 2022. Article 21 speaks of any person, not only citizens."
+  - id: L-97
+    claim: "Whether a person in the EU could use those remedies in practice, given that the provisions read contain no duty to tell the person about access."
+    citation: "Constitution Art. 32, 226; IT Act s.69"
+    sources: [S-CONST, S-ITACT]
+    checked: 2026-12-29
+    status: open
+    note: "Counsel to confirm."
+  - id: L-98
+    claim: "A 2021 study written for the EDPB found that Indian law gives the government broad access with vague grounds, little transparency and oversight of doubtful independence, and that this can reach data of people in the EU."
+    citation: "Government access to data in third countries, section 2.2.5"
+    sources: [S-EDPB-STUDY]
+    checked: 2026-12-29
+    status: verified
+    note: "These are the authors' views, not the EDPB's. The study is older than the DPDP Act, the Telecommunications Act 2023 and the BNSS."
+  - id: L-99
+    claim: "Whether the Indian powers go beyond what EU law accepts as necessary and proportionate."
+    citation: "EDPB Recommendations 01/2020 and 02/2020"
+    sources: [S-EDPB-0120, S-EDPB-EEG]
+    checked: 2026-12-29
+    status: open
+    note: "Counsel to confirm."
+  - id: L-100
+    claim: "A processor that decides the purposes and means of processing counts as a controller for that processing. Non-essential means, such as practical aspects of how it is done, can be left to the processor."
+    citation: "GDPR Art. 28(10); EDPB Guidelines 07/2020, executive summary and paras. 40 and 41"
+    sources: [S-GDPR, S-EDPB-0720]
+    checked: 2026-12-29
+    status: verified
+    note: "Both sides matter for Q-02. No conclusion is drawn."
+  - id: L-101
+    claim: "No suit or other legal proceeding lies against the government, or anyone acting for it, for acts done in good faith under the IT Act."
+    citation: "IT Act s.84"
+    sources: [S-ITACT]
+    checked: 2026-12-29
+    status: verified
+    note: "How this limits writs under the Constitution was not checked."
+  - id: L-102
+    claim: "No official count of orders under section 69 has been found."
+    citation: "IT Act s.69"
+    sources: [S-ITACT]
+    checked: 2026-12-29
+    status: unverified
+    note: "Rests on one web search on the check date. News and advocacy sites report that requests for the numbers were refused."
+
   # --- CV ranking ---
   - id: L-20
-    claim: "A DPIA is required where processing is likely to result in a high risk, in particular for systematic and extensive evaluation of people by automated means on which significant decisions are based. The duty is the controller's; the processor assists."
+    claim: "A DPIA is required where processing is likely to result in a high risk, in particular for systematic and extensive evaluation of people by automated means on which significant decisions are based. It is due before the processing starts. The duty is the controller's; the processor assists."
     citation: "GDPR Art. 35(1), 35(3)(a), 28(3)(f)"
     sources: [S-GDPR]
     status: verified
@@ -614,7 +873,7 @@ claims:
     citation: "EDPB news, 14 April 2026; consultation closed 9 June 2026"
     sources: [S-EDPB-DPIA]
     status: unverified
-    note: "The consultation is verified. The absence of a final version rests on a search. The Dutch and Irish authorities' own lists (Art. 35(4)) have not been read yet: S-AP-DPIA, S-DPC-DPIA."
+    note: "The consultation is verified. The absence of a final version rests on a search. The Dutch and Irish lists are in L-73 and L-74."
   - id: L-24
     claim: "AI systems meant to filter job applications or evaluate candidates are listed as high-risk. The exceptions for minor tasks never apply where the system profiles people."
     citation: "AI Act Art. 6(2), 6(3), Annex III point 4(a)"
@@ -782,3 +1041,5 @@ similar_projects:
 changelog:
   - {date: 2026-12-29, change: "L-06 to L-08 updated: Omnibus IV is published and has a start date.", reason: "Published on 29 December 2026. The version before this one said it was not found."}
   - {date: 2026-12-29, change: "L-67 to L-72 added: Data Privacy Framework, onward transfers, sub-processors and help with requests.", reason: "The transfer records left out the framework and the onward transfer rule."}
+  - {date: 2026-12-29, change: "L-73 to L-102 added: DPIA lists, automated decisions, legitimate interests and government access in India.", reason: "Needed for the screening and the assessments."}
+  - {date: 2026-12-29, change: "L-20 also says that the assessment is due before the processing starts.", reason: "Art. 35(1) says so, and the result for A-05 relies on it."}

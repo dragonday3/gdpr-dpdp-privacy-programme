@@ -1,0 +1,86 @@
+# Risks and possible measures for the CV ranking assessment (docs/dpia-cv-ranking.md).
+# Fictional company, portfolio exercise, not legal advice.
+#
+# The order follows the path of a CV: arrival, reading, score, sorting, reuse, access, keeping. It is not a ranking.
+# This file holds no ratings: they are decision R-01 in docs/runbook.md. build/validate.py rejects rating words here.
+# Owners are teams from the profile. Nobody has accepted a measure or a date: all are proposals.
+# Dates show when the work could be finished. They do not show urgency.
+
+risks:
+  - id: RK-01
+    risk: "Applicants do not know that their CV is scored, or by whose software."
+    who: "Applicants to clients that have ranking switched on"
+    facts: [P-008, P-012, P-041]
+    measures:
+      - {id: ME-01, text: "Give clients a standard text for the job page: that CVs are scored, what is compared, and what the score is used for.", owner: "Compliance", date: 2027-02-26}
+      - {id: ME-02, text: "Make a link to the client's privacy notice a condition for publishing a job page.", owner: "Engineering and product", date: 2027-03-31}
+  - id: RK-02
+    risk: "A CV is read by a vendor in the United States, and the applicant does not know."
+    who: "Applicants to all clients that use the recruitment module"
+    facts: [P-008, P-026, V-02, DF-03, TR-02]
+    measures:
+      - {id: ME-03, text: "Name the vendors that receive CVs, and the countries, in the standard text for the job page.", owner: "Compliance", date: 2027-02-26}
+      - {id: ME-04, text: "Write down the transfer route and the contract terms for this step, and share them with clients.", owner: "Compliance", date: 2027-02-26}
+  - id: RK-03
+    risk: "An application is hidden because of its score, and no person looks at it."
+    who: "Applicants to clients that hide applications below a score"
+    facts: [P-010, P-011]
+    measures:
+      - {id: ME-05, text: "Record how often hidden applications are opened, and show the client the number.", owner: "Engineering and product", date: 2027-02-26}
+      - {id: ME-06, text: "Replace hiding with sorting only, or ask a recruiter to confirm before an application is hidden.", owner: "Engineering and product", date: 2027-04-30}
+  - id: RK-04
+    risk: "An applicant cannot find out why they got a score, or ask a person to look again."
+    who: "All applicants whose CV is scored"
+    facts: [P-010, P-030, P-041]
+    measures:
+      - {id: ME-07, text: "Add a way to ask for a review by a person on the job page, sent to the client's recruiter.", owner: "Engineering and product", date: 2027-04-30}
+      - {id: ME-08, text: "Write a plain explanation of what the score compares, and include the score and matched keywords in answers to access requests.", owner: "Data and machine learning", date: 2027-03-31}
+  - id: RK-05
+    risk: "Scores differ between groups of people for reasons that have nothing to do with the job."
+    who: "All applicants whose CV is scored"
+    facts: [P-014, P-016]
+    measures:
+      - {id: ME-09, text: "Test whether scores differ by gender, age, nationality and gaps in employment, with a written method, and repeat it for each new version.", owner: "Data and machine learning", date: 2027-04-30}
+      - {id: ME-10, text: "Remove names, photos, dates of birth and nationality from the CV text before it is scored.", owner: "Data and machine learning", date: 2027-03-31}
+  - id: RK-06
+    risk: "The score is wrong, for example because a CV words a skill differently from the job description."
+    who: "All applicants whose CV is scored"
+    facts: [P-010, P-012]
+    measures:
+      - {id: ME-11, text: "Compare scores with the judgement of recruiters on a sample, and publish the result to clients.", owner: "Data and machine learning", date: 2027-04-30}
+      - {id: ME-12, text: "Tell recruiters in the product what the score cannot see.", owner: "Engineering and product", date: 2027-02-26}
+  - id: RK-07
+    risk: "CVs are used to improve the product without the applicant or the client knowing."
+    who: "Applicants whose CVs were used for the tuning in 2025, and later ones if it happened again"
+    facts: [P-013, P-014, P-015, P-040]
+    measures:
+      - {id: ME-13, text: "Find out whether the copy of the CVs and the earlier model still exist, write it down, and settle with the clients what happens to them.", owner: "Data and machine learning", date: 2027-01-29}
+      - {id: ME-14, text: "State in every client contract whether CVs may be used to improve the product, and on what conditions.", owner: "Compliance", date: 2027-03-31}
+  - id: RK-08
+    risk: "Staff see CVs or scores that they do not need for their work."
+    who: "All applicants to clients"
+    facts: [P-018, P-021, P-042]
+    measures:
+      - {id: ME-15, text: "Ask for a ticket number or reason before client data opens, and review the log every month.", owner: "IT and security", date: 2027-03-31}
+      - {id: ME-16, text: "Limit who can open recruitment data to the people who need it.", owner: "IT and security", date: 2027-02-26}
+  - id: RK-09
+    risk: "Outsiders get at CVs or scores, or the data is lost or changed."
+    who: "All applicants to clients"
+    facts: [P-018, P-019, P-021, P-034]
+    measures:
+      - {id: ME-17, text: "Review all staff access to production twice a year, not only when someone leaves.", owner: "IT and security", date: 2027-03-31}
+      - {id: ME-18, text: "Write a breach plan and keep an incident register.", owner: "Compliance", date: 2027-02-26}
+  - id: RK-10
+    risk: "CVs and scores stay on file after the vacancy is closed."
+    who: "Applicants to clients that have set no period"
+    facts: [P-017, P-027, P-028]   # what is recorded for scores is in records.yml, A-04
+    measures:
+      - {id: ME-19, text: "Ask every client to choose a period when it opens a vacancy, and delete CV and score when it ends.", owner: "Engineering and product", date: 2027-04-30}
+      - {id: ME-20, text: "Record how long the ranking service keeps its own copy.", owner: "Data and machine learning", date: 2027-01-29}
+  - id: RK-11
+    risk: "An Indian authority gets access to CVs of people in the EU."
+    who: "Applicants to EU clients"
+    facts: [P-018, P-019, P-023, P-043]
+    measures:
+      - {id: ME-21, text: "Write a procedure for requests from authorities: who decides, how the client is told, how a request is challenged.", owner: "Compliance", date: 2027-02-26}
+      - {id: ME-22, text: "Show staff in Ahmedabad only the fields they need, with names and contact details masked by default.", owner: "Engineering and product", date: 2027-06-30}

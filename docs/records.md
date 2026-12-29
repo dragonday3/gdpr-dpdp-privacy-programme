@@ -4,7 +4,7 @@
 
 > Fictional company. Portfolio exercise. Not legal advice.
 
-One record per activity. The company has recorded no legal basis itself (P-036 says it has no record at all), so "possible" means a basis that could fit and still has to be tested. Nothing has been filled in where the facts are silent. The DPDP duties start on 13 May 2027 (L-27), so a missing DPDP ground is something to fix before then. Source: [`data/records.yml`](../data/records.yml).
+One record per activity. The company has recorded no legal basis itself (P-036 says it has no record at all), so "possible" means a basis that could fit and still has to be tested. Legitimate interests is tested in [its own page](legitimate-interests.md). Nothing has been filled in where the facts are silent. The DPDP duties start on 13 May 2027 (L-27), so a missing DPDP ground is something to fix before then. Source: [`data/records.yml`](../data/records.yml).
 
 ## Counts
 
@@ -14,12 +14,13 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | of these: controller / processor / role open | 7 / 4 / 2 |
 | Data map entries | 20 |
 | Data map entries that no activity covers | 0 |
-| Activities where the facts show no GDPR basis for all or part of the processing, or in one branch | 4 |
+| Activities where the facts show no GDPR basis for all or part of the processing, or in one branch | 6 |
 | The same for a DPDP ground, which is needed from 13 May 2027 (L-27) | 6 |
 | Activities with no retention period, or none recorded | 7 |
 | Transfers out of the EU: no safeguard shown / open / facts only | 1 / 2 / 2 |
-| Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity | 10 / 1 / 2 |
-| Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / GDPR does not cover the activity | 0 / 11 / 2 |
+| Record needed under today's Art. 30(5): yes / depends / no / GDPR does not cover the activity | 10 / 1 / 0 / 2 |
+| Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / no / GDPR does not cover the activity | 6 / 1 / 4 / 2 |
+| Impact assessment: needed / was needed before the activity started / not needed / no duty | 6 / 1 / 4 / 2 |
 
 ## Open questions the records depend on
 
@@ -33,21 +34,21 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 
 | ID | Activity | Role | GDPR basis | DPDP ground | Retention | Record needed today | From 18 January 2027 |
 |---|---|---|---|---|---|---|---|
-| A-01 | Client employee records and attendance | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Depends |
-| A-02 | Client leave and sickness records | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Depends |
-| A-03 | Job pages and applications for clients | Processor | For the client to set, not recorded | For the client to set, not recorded | Client can set it | Yes | Depends |
-| A-04 | CV ranking for clients | Open (Q-02) | For the client to set, not recorded / None shown | For the client to set, not recorded / None shown | Partly set | Yes | Depends |
+| A-01 | Client employee records and attendance | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Yes |
+| A-02 | Client leave and sickness records | Processor | For the client to set, not recorded | For the client to set, not recorded | Partly set | Yes | Yes |
+| A-03 | Job pages and applications for clients | Processor | For the client to set, not recorded | For the client to set, not recorded | Client can set it | Yes | Yes |
+| A-04 | CV ranking for clients | Open (Q-02) | For the client to set, not recorded / None shown | For the client to set, not recorded / None shown | Partly set | Yes | Yes |
 | A-05 | Tuning the earlier ranking model on client CVs (ended October 2025) | Open (Q-02) | For the client to set, not recorded / None shown | For the client to set, not recorded / None shown | Not recorded | Depends | Depends |
-| A-06 | Support work on client data | Processor | For the client to set, not recorded | For the client to set, not recorded | None | Yes | Depends |
-| A-07 | Contact details of client staff who use support or sign contracts | Controller | Possible, not tested | None shown for part of it | None | Yes | Depends |
+| A-06 | Support work on client data | Processor | For the client to set, not recorded | For the client to set, not recorded | None | Yes | Yes |
+| A-07 | Contact details of client staff who use support or sign contracts | Controller | None shown for part of it | None shown for part of it | None | Yes | No |
 | A-08 | Own staff: employment, payroll, leave | Controller | Not applicable | Possible, not tested | None | GDPR does not cover it | GDPR does not cover it |
 | A-09 | Own hiring | Controller | Not applicable | Open | Partly set | GDPR does not cover it | GDPR does not cover it |
-| A-10 | Sales leads and marketing email | Controller | None shown for part of it | None shown for part of it | None | Yes | Depends |
-| A-11 | Website analytics and marketing cookies | Controller | None shown | None shown | Not recorded | Yes | Depends |
-| A-12 | Access logs and error reports | Controller | Possible, not tested | None shown for part of it | Set | Yes | Depends |
-| A-13 | Handling people's requests about their data | Controller | Possible, not tested | Possible, not tested | Not recorded | Yes | Depends |
+| A-10 | Sales leads and marketing email | Controller | None shown for part of it | None shown for part of it | None | Yes | No |
+| A-11 | Website analytics and marketing cookies | Controller | None shown | None shown | Not recorded | Yes | Yes |
+| A-12 | Access logs and error reports | Controller | None shown for part of it | None shown for part of it | Set | Yes | No |
+| A-13 | Handling people's requests about their data | Controller | Possible, not tested | Possible, not tested | Not recorded | Yes | No |
 
-**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). "Today" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). "Depends" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.
+**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). "Today" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). It follows the [screening](screening.md): a record is needed where an impact assessment is. For A-05 it depends on whether the copy still exists.
 
 **A contract can require records too.** The transfer clauses signed with most EU clients make the company document its processing for them, whatever Art. 30(5) says (L-48).
 
@@ -79,7 +80,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Attendance records are also part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed. |
 | Notes | National identifiers: Dutch and Irish law limit who may use a BSN or PPSN, and for what (L-62, L-63, L-64). Whether clients load them is not recorded. |
 
 ## A-02 Client leave and sickness records
@@ -98,7 +99,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for data of a client that stays. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional and includes health data. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Health data for employment duties is not enough by itself (L-07). If it counts as large-scale core processing, the data protection officer route applies. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed. Health data for employment duties would not be enough by itself (L-07). |
 | Notes | Netherlands: an employer may not record the nature or cause of an illness (L-55). The free-text reason and the doctor's note can hold both. How many of the clients that kept these fields are Dutch is not recorded. Both countries have a law that lets employers process health data for certain duties (L-56, L-58). Ireland: in one case the authority said payroll needs absence dates, not the certificate (L-59). No wider Irish position was confirmed. |
 
 ## A-03 Job pages and applications for clients
@@ -117,7 +118,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Client can set it. Clients can set how long applications are kept. There is no default, so nothing is deleted unless the client sets a period. 8 of 17 EU recruitment clients and 1 of 11 Indian recruitment clients have. (P-028) After a client leaves, its data is deleted within 90 days; backups last 35 days. For the copy at V-02, see the vendor page. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Applications are part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed. |
 | Notes | The job page does not name the company and shows a privacy notice only if the client added one (P-008). |
 
 ## A-04 CV ranking for clients
@@ -132,7 +133,7 @@ One record per activity. The company has recorded no legal basis itself (P-036 s
 | Retention | Partly set. Scores in the production databases are deleted within 90 days after the client leaves; backups last 35 days. No period is recorded for a client that stays, or for the ranking service's own copy. (P-017, P-027) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. It is part of the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed. |
 | Notes | Both versions of the record are shown and neither is preferred. The facts on who decides what are P-010 to P-012. |
 
 The record in each branch of Q-02:
@@ -157,7 +158,7 @@ The record in each branch of Q-02:
 | Retention | Not recorded. Whether the copy and the earlier model were deleted is not recorded. (P-040) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Depends. Yes if the copy still exists, because storing it is processing. If it was deleted, the record is only history. |
-| Record needed from 18 January 2027 | Depends. Only if the copy still exists. Then it is needed if the screening finds a likely high risk, or if the data protection officer route applies. |
+| Record needed from 18 January 2027 | Depends. Only if the copy still exists. Then the screening result applies again and a record is needed. |
 | Notes | Both versions of the record are shown and neither is preferred. The DPDP duties were not in force when the tuning took place (L-27). |
 
 The record in each branch of Q-02:
@@ -186,7 +187,7 @@ The record in each branch of Q-02:
 | Retention | None. Support tickets have no end date. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-01 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. Support opens the same data as the core service, so the data protection officer route has to be checked. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed. |
 | Notes | Staff do not have to give a ticket number or reason when they open client data (P-042), so the record cannot show that each access served a client's request. |
 
 ## A-07 Contact details of client staff who use support or sign contracts
@@ -199,12 +200,12 @@ The record in each branch of Q-02:
 | Data | client contacts, email history (M-09); tickets (M-20) |
 | Vendors | V-03 Support desk, V-04 Sales and marketing system, with website cookies |
 | Transfers out of the EU | TR-03 |
-| GDPR basis | Possible, not tested. Legitimate interests, Art. 6(1)(f). Not tested yet. The contract basis does not fit, because the contract is with the employer and not the person (L-49). |
+| GDPR basis | None shown for part of it. Legitimate interests, Art. 6(1)(f), can hold while the client relationship runs, once the people are told. None is shown for keeping contacts and tickets with no end date. See LI-01 in the legitimate interests page. The contract basis does not fit, because the contract is with the employer and not the person (L-49). |
 | DPDP ground | None shown for part of it. Possible for people who contact support themselves: data given voluntarily for a stated purpose, s.7(a). None shown for contacts named by someone else. Whether L-30 covers contacts at EU clients: counsel to confirm. |
 | Retention | None. Tickets have no end date. No period is recorded for client contacts. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity. |
+| Record needed from 18 January 2027 | No. The screening finds no assessment is needed, and this supports the business rather than being its core activity. |
 | Notes | These people have no privacy notice (P-031). |
 
 ## A-08 Own staff: employment, payroll, leave
@@ -253,12 +254,12 @@ The record in each branch of Q-02:
 | Data | demo form, email history (M-10) |
 | Vendors | V-04 Sales and marketing system, with website cookies |
 | Transfers out of the EU | None recorded |
-| GDPR basis | None shown for part of it. Marketing email: none shown. The form ties 'you agree to receive updates' to the demo request, with no separate choice (P-032), so it does not show consent (L-49, L-52). Answering the demo request itself: legitimate interests is possible, not tested yet. |
+| GDPR basis | None shown for part of it. Marketing email: none shown. The form ties 'you agree to receive updates' to the demo request, with no separate choice (P-032), so it does not show consent (L-49, L-52). Answering the demo request itself: legitimate interests can hold, once the people are told. Not for keeping leads with no end date. See LI-02 in the legitimate interests page. |
 | DPDP ground | None shown for part of it. Marketing email: none shown, for the same reason (L-66). Answering the demo request: data given voluntarily, s.7(a), is possible. Whether the Act covers leads in the EU is open (L-65). |
 | Retention | None. Sales leads have no end date. (P-029) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: marketing supports the business and is not its core activity. |
+| Record needed from 18 January 2027 | No. The screening finds no assessment is needed on the recorded facts, and marketing is not the core activity. |
 | Notes | The unsubscribe link works (P-032). That does not replace consent. The website notice covers website visitors only (P-031). The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile. |
 
 ## A-11 Website analytics and marketing cookies
@@ -276,7 +277,7 @@ The record in each branch of Q-02:
 | Retention | Not recorded. No period is recorded. |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: website statistics are not the core activity. |
+| Record needed from 18 January 2027 | Yes. The screening finds an assessment is needed as long as the cookies run. |
 | Notes | The data goes to Ireland (SYS-05). Access from India or a further transfer is not recorded in the profile. V-04 may use visit data for its own statistics. Whether that makes it a controller too is not tested. |
 
 ## A-12 Access logs and error reports
@@ -289,12 +290,12 @@ The record in each branch of Q-02:
 | Data | access logs, application logs (M-16); name, email, page address (M-17) |
 | Vendors | V-01 Cloud hosting, V-07 Error monitoring |
 | Transfers out of the EU | TR-04 |
-| GDPR basis | Possible, not tested. Legitimate interests, Art. 6(1)(f). Not tested yet. |
+| GDPR basis | None shown for part of it. Legitimate interests, Art. 6(1)(f), can hold for access logs, under conditions that are not met yet. None is shown for sending names and email addresses in error reports. See LI-03 and LI-04 in the legitimate interests page. |
 | DPDP ground | None shown for part of it. Possible for logs about the company's own staff: employment purposes, s.7(i), which include protecting the employer from loss. None shown for client users: the Act has no general legitimate-interests ground (L-32). Whether L-30 covers users at EU clients: counsel to confirm. |
 | Retention | Set. Logs are kept for 90 days. Error reports are deleted after 90 days, according to the terms of V-07. (P-020) |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. The processing is not occasional. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: logging supports the service. |
+| Record needed from 18 January 2027 | No. The screening finds no assessment is needed, and logging supports the service rather than being the core activity. |
 | Notes | The log period is shorter than the 180 days CERT-In asks for (L-39), and than the one year due from 13 May 2027 (L-34). V-07 is not on the public list of sub-processors (P-026). |
 
 ## A-13 Handling people's requests about their data
@@ -307,12 +308,12 @@ The record in each branch of Q-02:
 | Data | requests sent by email (M-15) |
 | Vendors | V-05 Office suite |
 | Transfers out of the EU | None recorded |
-| GDPR basis | Possible, not tested. For the company's own data: a legal obligation, Art. 6(1)(c), where the GDPR binds it. Not tested yet. For forwarded requests: depends on whether that is processor work for the client. |
+| GDPR basis | Possible, not tested. For the company's own data: a legal obligation, Art. 6(1)(c), where the GDPR binds it: answering is a duty. For forwarded requests: depends on whether that is processor work for the client. |
 | DPDP ground | Possible, not tested. Data the person gives voluntarily for a stated purpose, s.7(a), from 13 May 2027 (L-27, L-32). Not tested yet. |
 | Retention | Not recorded. No period is recorded. |
 | Does the GDPR bind the company here? | Open, see Q-03 |
 | Record needed today | Yes. Answering requests is a standing task, not an occasional one. How many arrive is not recorded. |
-| Record needed from 18 January 2027 | Depends. Needed if the screening finds a likely high risk. The data protection officer route does not apply: this supports the business and is not its core activity. |
+| Record needed from 18 January 2027 | No. The screening finds no assessment is needed, and this supports the business rather than being its core activity. |
 | Notes | Requests from clients' employees and applicants are forwarded to the client. Nobody counts requests or tracks dates (P-030). To be tested: a processor must help its controller answer requests (L-72), which would make forwarding processor work. No contract term on this is recorded in the profile. |
 
 ## Transfers out of the EU

@@ -1,0 +1,151 @@
+# Screening: which activities need an impact assessment. Fictional company, portfolio exercise, not legal advice.
+# Method: docs/method.md, section 2. Only "yes" answers are written out with a reason; the rest is "no" with
+# the shared reason under no_reasons, unless a reason is given under "no".
+# {P-NNN} is replaced by the fact. {EU_STAFF_AVG} and {EU_APPS_AVG} are worked out from the client figures.
+# result: needed | was_needed (it should have come before the activity started; the activity has ended)
+#         | not_needed | no_duty (the GDPR does not cover the activity)
+
+cases:     # GDPR Art. 35(3)
+  a: "Extensive automated evaluation with significant decisions"
+  b: "Large-scale special category data"
+  c: "Large-scale monitoring of a public area"
+criteria:  # WP 248
+  scoring: "Scoring or profiling"
+  decision: "Automated decision with a significant effect"
+  monitoring: "Systematic monitoring"
+  sensitive: "Sensitive or highly personal data"
+  scale: "Large scale"
+  matching: "Matching datasets"
+  vulnerable: "Vulnerable people"
+  new_tech: "New technology"
+  blocking: "Blocks a right, service or contract"
+
+no_reasons:
+  a: "No automated evaluation leads to a decision about the person."
+  b: "No special category data is processed on a large scale, on the recorded facts."
+  c: "No public area is monitored."
+  scoring: "People are not scored or profiled."
+  decision: "No automated decision is made about the person."
+  monitoring: "Behaviour is not observed."
+  sensitive: "No such data is recorded."
+  scale: "The recorded facts do not show it."
+  matching: "Data is used for the purpose it was collected for."
+  vulnerable: "The controller has no special power over the people."
+  new_tech: "Ordinary business software."
+  blocking: "Nothing is refused because of this processing."
+
+screening:
+  - activity: A-01
+    "yes":
+      monitoring: "Clock-in and clock-out times are recorded for every working day, with the IP address (P-007)."
+      sensitive: "Bank account, salary and national identifier can be on file (P-005)."
+      vulnerable: "Employees, as against their employer."
+    "no":
+      scale: "Scale is judged per client, because each client is its own controller. The average is about {EU_STAFF_AVG} employees per EU client. The size of a single client is not recorded."
+    lists: "Dutch item 11 covers systematic monitoring of employees (L-73). Its examples are email, GPS and cameras. Clock times are not named, but the item can fit. Irish item 4 (systematic tracking of behaviour) can fit for the same reason (L-74)."
+    result: needed
+    why: "Three criteria. Each client can cover its HR module in one assessment, together with A-02 and A-06."
+  - activity: A-02
+    "yes":
+      sensitive: "Sick leave, a free-text reason and a doctor's note can be recorded (P-006)."
+      vulnerable: "Employees, as against their employer, and people who are ill."
+    "no":
+      b: "Scale is judged per client. The average is about {EU_STAFF_AVG} employees per EU client. A large client could cross the line."
+      scale: "As for A-01."
+    lists: "Dutch item 7 covers health data on a large scale (L-73). Irish item 10 covers large-scale processing where Irish law asks for suitable safeguards, as it does for health data at work (L-58, L-74). Both apply only to a client that is large enough."
+    result: needed
+    why: "Two criteria."
+  - activity: A-03
+    "yes":
+      scale: "About {EU_APPS_AVG} applications per EU client in 2026 on average, kept without an end date unless the client sets one (P-028)."
+      vulnerable: "Applicants depend on the employer's decision."
+    "no":
+      sensitive: "Not asked for. A CV can still contain such data."
+    lists: "No item fits without the ranking."
+    result: needed
+    why: "Two criteria. A client that uses ranking can cover this and A-04 in one assessment."
+  - activity: A-04
+    "yes":
+      a: "Every scored application gets a number from an automated comparison, and a client can hide applications below a score (P-010, P-011). Whether that makes a decision under Art. 22 is discussed in the assessment."
+      scoring: "A score from 0 to 100 (P-010)."
+      decision: "Where hiding is on and nobody opens the hidden list, the score settles the outcome (P-011)."
+      scale: "As processor work, per client: about {EU_APPS_AVG} applications per EU client in 2026 on average. As the company's own processing, all clients together: {P-011}"
+      vulnerable: "Applicants depend on the employer's decision."
+      new_tech: "A trained model compares free text."
+      blocking: "A hidden application may not be considered for the job (P-011)."
+    "no":
+      sensitive: "Not asked for. CV text can contain a photo or date of birth (P-016), and could contain more."
+      matching: "The current version compares a CV only with the job it was sent for (P-010)."
+    lists: "Dutch item 15 (profiling) and Irish items 3 and 5 (algorithms with significant effects, large-scale profiling) fit (L-73, L-74)."
+    result: needed
+    why: "An Art. 35(3) case, and both national lists. See the CV ranking assessment."
+  - activity: A-05
+    "yes":
+      scale: "About 38,000 CVs (P-013)."
+      matching: "CVs and hiring outcomes from 17 clients were put together for a purpose the applicants were not told about (P-013, P-015)."
+      vulnerable: "Applicants depend on the employer's decision."
+      new_tech: "The data was used to tune a model."
+    "no":
+      scoring: "The tuning built a scoring tool. It did not itself score people."
+      sensitive: "As for A-04."
+    lists: "Irish items 1 and 9 fit: large-scale use for a new purpose, and linking datasets for profiling. If the company was the controller, item 8 fits too: it got the CVs from clients and did not tell the applicants (L-74, P-015)."
+    result: was_needed
+    why: "Four criteria. The assessment was due before the tuning began, and none was made (P-036). If the copy still exists (P-040), the question is open again. The CV ranking assessment covers it."
+  - activity: A-06
+    "yes":
+      sensitive: "Support can open everything in A-01 and A-02 (P-018)."
+      vulnerable: "The people seen are clients' employees and applicants."
+    "no":
+      scale: "How many records staff open is not recorded."
+    lists: "No item fits."
+    result: needed
+    why: "Two criteria. Support access is part of the service, so it belongs in the client's assessments for A-01 to A-04."
+  - activity: A-07
+    lists: "No item fits."
+    result: not_needed
+    why: "No criterion. These are business contacts."
+  - activity: A-08
+    "yes":
+      sensitive: "Doctor's notes, bank account and salary (P-038)."
+      vulnerable: "Employees, as against their employer."
+    lists: "The lists do not apply."
+    result: no_duty
+    why: "The GDPR does not cover this activity (P-002, P-039). The DPDP Act asks only a Significant Data Fiduciary for an assessment (L-82), and the company is not one (P-037). Two criteria are met, so a voluntary assessment would be reasonable."
+  - activity: A-09
+    "yes":
+      vulnerable: "Applicants depend on the employer's decision."
+    "no":
+      scoring: "Applications to the company do not go through CV ranking (P-039)."
+    lists: "The lists do not apply."
+    result: no_duty
+    why: "The GDPR does not cover this activity, and the DPDP Act asks for no assessment here (L-82)."
+  - activity: A-10
+    "no":
+      scoring: "No scoring of leads is recorded."
+      matching: "Leads, email history and website visits sit in one system (SYS-05). Whether they are linked is not recorded."
+    lists: "No item fits on the recorded facts."
+    result: not_needed
+    why: "No criterion on the recorded facts. Screen again if visits are linked to named leads."
+  - activity: A-11
+    "yes":
+      scoring: "Marketing profiles based on website visits are an example in WP 248. Whether V-04 builds them is not recorded, so the safer answer is taken."
+      monitoring: "Two cookies record visits from the moment a page opens (P-033)."
+    "no":
+      scale: "The number of visitors is not recorded."
+    lists: "Dutch item 16 (behavioural advertising) applies only on a large scale. Irish item 4 (tracking behaviour) fits (L-73, L-74)."
+    result: needed
+    why: "Two criteria. The cookies need consent first (L-46). If they are switched off until visitors can choose, no assessment is needed until they come back."
+  - activity: A-12
+    "yes":
+      monitoring: "Logs record who opened what (P-018, P-020)."
+      vulnerable: "The logs also cover the company's own staff."
+    "no":
+      scoring: "Nobody is evaluated with the logs on the recorded facts."
+    lists: "Dutch item 11 covers systematic monitoring of employees (L-73). The company's staff are in India."
+    result: not_needed
+    exception: true   # two or more criteria, and a written reason why no assessment is needed
+    why: "Two criteria, but the logs serve security and fault-finding only, are deleted after 90 days (P-020; for error reports, the terms of V-07) and are not used to judge anyone. Screen again if they are used to check on staff."
+  - activity: A-13
+    lists: "No item fits."
+    result: not_needed
+    why: "No criterion. How many requests arrive is not recorded (P-030)."

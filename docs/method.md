@@ -30,6 +30,8 @@ Every activity in the profile is screened. Answer yes or no, with a reason, to:
 
 Then check the Dutch and Irish authorities' own lists, which can add activities. The screening also says **whose** duty the assessment is: it falls on the controller (L-20).
 
+An activity the GDPR does not cover is screened too, with the result "no duty". An activity that has ended gets "was needed before it started".
+
 ## 3. Risk to people
 
 Score each risk twice: **now**, with the safeguards the facts show, and **after** the planned measures.
@@ -121,4 +123,4 @@ If a duty applies only in one branch of an open question, the gap is rated as if
 
 ## Changelog
 
-None.
+- 2026-12-29: section 2 names two more results, "no duty" and "was needed before it started". Reason: the profile has activities outside the GDPR and one that has ended, and the first version had no result for them. No score had been given. The other rules are unchanged.

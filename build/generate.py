@@ -16,13 +16,15 @@ BASIS = {"client": "For the client to set, not recorded", "possible": "Possible,
 KEEP = {"set": "Set", "partly": "Partly set", "client_sets": "Client can set it", "none": "None",
         "not_recorded": "Not recorded"}
 GUARD = {"none": "None shown", "open": "Open", "facts_only": "Facts only"}
-ANSWER = {"yes": "Yes", "depends": "Depends", "not_covered": "GDPR does not cover it"}
+ANSWER = {"yes": "Yes", "depends": "Depends", "no": "No", "not_covered": "GDPR does not cover it"}
+RESULT = {"needed": "Needed", "was_needed": "Was needed before it started", "not_needed": "Not needed", "no_duty": "No duty"}
+RISKS = re.compile(r"(<!-- risks:start -->\n).*?(<!-- risks:end -->)", re.S)
 MARK = re.compile(r"(<!-- counts:start -->\n).*?(<!-- counts:end -->)", re.S)
 
 
 def load() -> dict:
     return {k: yaml.safe_load((ROOT / f"data/{k}.yml").read_text(encoding="utf-8"))
-            for k in ("profile", "sources", "data_map", "records")}
+            for k in ("profile", "sources", "data_map", "records", "screening", "cv_ranking")}
 
 
 def table(head, rows) -> str:
@@ -43,6 +45,9 @@ def basis(record, law) -> str:
 def fill(d, text) -> str:
     """Replace {P-NNN} with the wording of the fact."""
     facts = {f["id"]: f["text"] for f in d["profile"]["facts"]}
+    eu = [c for c in d["profile"]["clients"] if c["eu"]]
+    for mark, total, by in (("{EU_STAFF_AVG}", "employees_on_file", "hr"), ("{EU_APPS_AVG}", "applications", "recruitment")):
+        text = text.replace(mark, f"{int(round(sum(c[total] for c in eu) / sum(c[by] for c in eu), -1)):,}")
     return re.sub(r"\{(P-\d{3})\}", lambda m: f"{facts[m[1]]} ({m[1]})", text)
 
 
@@ -66,8 +71,9 @@ def counts(d) -> list[tuple[str, int]]:
         ("The same for a DPDP ground, which is needed from 13 May 2027 (L-27)", lacking("dpdp")),
         ("Activities with no retention period, or none recorded", sum(r["retention"]["status"] in {"none", "not_recorded"} for r in recs)),
         ("Transfers out of the EU: no safeguard shown / open / facts only", " / ".join(str(sum(t["status"] == g for t in d["records"]["transfers"])) for g in GUARD)),
-        ("Record needed under today's Art. 30(5): yes / depends / GDPR does not cover the activity", tally(recs, "today")),
-        ("Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / GDPR does not cover the activity", tally(recs, "omnibus")),
+        ("Record needed under today's Art. 30(5): yes / depends / no / GDPR does not cover the activity", tally(recs, "today")),
+        ("Record needed from 18 January 2027 under the new Art. 30(5): yes / depends / no / GDPR does not cover the activity", tally(recs, "omnibus")),
+        ("Impact assessment: needed / was needed before the activity started / not needed / no duty", " / ".join(str(sum(s["result"] == r for s in d["screening"]["screening"])) for r in RESULT)),
     ]
 
 
@@ -98,13 +104,13 @@ def records_page(d) -> str:
     transfers = {t["id"]: t for t in d["records"]["transfers"]}
     vendors = {v["id"]: v["service"].split(":")[0] for v in p["vendors"]}
     out = "# Records of processing\n\n" + HEAD + "\n"
-    out += "One record per activity. The company has recorded no legal basis itself (P-036 says it has no record at all), so \"possible\" means a basis that could fit and still has to be tested. Nothing has been filled in where the facts are silent. The DPDP duties start on 13 May 2027 (L-27), so a missing DPDP ground is something to fix before then. Source: [`data/records.yml`](../data/records.yml).\n\n"
+    out += "One record per activity. The company has recorded no legal basis itself (P-036 says it has no record at all), so \"possible\" means a basis that could fit and still has to be tested. Legitimate interests is tested in [its own page](legitimate-interests.md). Nothing has been filled in where the facts are silent. The DPDP duties start on 13 May 2027 (L-27), so a missing DPDP ground is something to fix before then. Source: [`data/records.yml`](../data/records.yml).\n\n"
     out += "## Counts\n\n" + table(["What", "Number"], counts(d))
     out += "## Open questions the records depend on\n\n" + table(["ID", "Question", "Handling"], [[q["id"], q["question"], q["handling"]] for q in p["open_questions"]])
     out += "## Overview\n\n" + table(["ID", "Activity", "Role", "GDPR basis", "DPDP ground", "Retention", "Record needed today", "From 18 January 2027"],
                                       [[a["id"], a["name"], ROLE[a["role"]], basis(recs[a["id"]], "gdpr"), basis(recs[a["id"]], "dpdp"), KEEP[recs[a["id"]]["retention"]["status"]],
                                         ANSWER[recs[a["id"]]["today"]["answer"]], ANSWER[recs[a["id"]]["omnibus"]["answer"]]] for a in p["activities"]])
-    out += "**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). \"Today\" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). \"Depends\" turns on up to three things: the screening for high risk, which has not been done; whether the company needs a data protection officer for its core service; and, for A-05, whether the copy still exists.\n\n"
+    out += "**The last two columns** say whether Art. 30 requires the record, if the GDPR binds the company for that activity. That is open for EU client work (Q-01) and for the company's own dealings with people in the EU (Q-03). \"Today\" is Art. 30(5) in force (L-05). The last column is the new Art. 30(5), changed by Regulation (EU) 2026/2835, known as Omnibus IV (L-07, L-08). It follows the [screening](screening.md): a record is needed where an impact assessment is. For A-05 it depends on whether the copy still exists.\n\n"
     out += "**A contract can require records too.** The transfer clauses signed with most EU clients make the company document its processing for them, whatever Art. 30(5) says (L-48).\n\n"
     out += "## The same for every record\n\n"
     out += table(["Field", "Content"], [
@@ -152,6 +158,45 @@ def records_page(d) -> str:
     return out.rstrip() + "\n"
 
 
+def duty(role, result) -> str:
+    if result == "no_duty":
+        return "Nobody"
+    if role == "processor":
+        return "Each client, as controller. The company assists (L-20)."
+    if role == "open":
+        return "Open (Q-02). If the company is a processor: each client. If it is a controller: the company, together with the client if they decide jointly."
+    return "The company, if the GDPR binds it here (Q-03)"
+
+
+def screening_page(d) -> str:
+    s, p = d["screening"], d["profile"]
+    names, tests = {a["id"]: a for a in p["activities"]}, s["cases"] | s["criteria"]
+    out = "# Which activities need an impact assessment\n\n" + HEAD + "\nEvery activity is screened as [the method](method.md) says, section 2. The result says only whether an assessment is needed. It is not a risk rating. Source: [`data/screening.yml`](../data/screening.yml).\n\n"
+    out += "Where the role is processor, the duty is the client's, and only the client can decide the result for its own use. The result here is what the recorded facts suggest.\n\n"
+    rows = []
+    for x in s["screening"]:
+        yes = x.get("yes", {})
+        rows.append([x["activity"], names[x["activity"]]["name"], "yes" if set(yes) & set(s["cases"]) else "no", len(set(yes) & set(s["criteria"])), RESULT[x["result"]], duty(names[x["activity"]]["role"], x["result"])])
+    out += "## Overview\n\n" + table(["ID", "Activity", "Art. 35(3) case", "Criteria met, of nine", "Assessment", "Whose duty"], rows)
+    out += "## Answers\n\nFor each activity the table lists every yes, and each no that needs its own reason. All other answers are no, for the shared reason in the last section.\n\n"
+    for x in s["screening"]:
+        out += f"### {x['activity']} {names[x['activity']]['name']}\n\n"
+        given = [[tests[k], a, fill(d, why)] for a in ("yes", "no") for k, why in x.get(a, {}).items()]
+        out += (table(["Test", "Answer", "Reason"], given) if given else "All twelve answers are no.\n\n")
+        out += f"National lists: {x['lists']}\n\n**{RESULT[x['result']]}.** {fill(d, x['why'])}\n\n"
+    out += "## Shared reasons for no\n\n" + table(["Test", "Reason"], [[tests[k], v] for k, v in s["no_reasons"].items()])
+    return out.rstrip() + "\n"
+
+
+def risks_block(d) -> str:
+    risks = d["cv_ranking"]["risks"]
+    out = table(["ID", "Risk to people", "Who", "Facts"], [[r["id"], r["risk"], r["who"], ", ".join(r["facts"])] for r in risks])
+    out += "Possible measures. Every owner and date is a proposal that nobody has accepted yet. Dates show when the work could be finished, and nothing else.\n\n"
+    out += table(["ID", "For", "Possible measure", "Proposed owner", "Proposed date"], [[m["id"], r["id"], m["text"], m["owner"], m["date"]] for r in risks for m in r["measures"]])
+    out += "The facts behind the risks:\n\n"
+    return out + table(["ID", "Fact"], [[f["id"], f["text"]] for f in d["profile"]["facts"] if any(f["id"] in r["facts"] for r in risks)])
+
+
 def vendors_page(d) -> str:
     p = d["profile"]
     fields = [("based", "Based in"), ("dpf", "On the EU-US Data Privacy Framework list"), ("processes_in", "Processes in"), ("receives", "Receives"), ("contract", "Contract"), ("subprocessors", "Sub-processors"),
@@ -164,15 +209,18 @@ def vendors_page(d) -> str:
     return out.rstrip() + "\n"
 
 
-def render(d, readme: str) -> dict[str, str]:
+def render(d, readme: str, dpia: str) -> dict[str, str]:
     if not MARK.search(readme):
         raise ValueError("README.md: counts markers are missing")
+    if not RISKS.search(dpia):
+        raise ValueError("docs/dpia-cv-ranking.md: risks markers are missing")
     block = table(["What", "Number"], counts(d))
-    return {"docs/data-map.md": data_map_page(d), "docs/records.md": records_page(d), "docs/vendors.md": vendors_page(d),
+    return {"docs/data-map.md": data_map_page(d), "docs/records.md": records_page(d), "docs/vendors.md": vendors_page(d), "docs/screening.md": screening_page(d),
+            "docs/dpia-cv-ranking.md": RISKS.sub(lambda m: m[1] + risks_block(d) + m[2], dpia),
             "README.md": MARK.sub(lambda m: m[1] + block + m[2], readme)}
 
 
 if __name__ == "__main__":
-    for path, text in render(load(), (ROOT / "README.md").read_text(encoding="utf-8")).items():
+    for path, text in render(load(), *((ROOT / p).read_text(encoding="utf-8") for p in ("README.md", "docs/dpia-cv-ranking.md"))).items():
         (ROOT / path).write_text(text, encoding="utf-8", newline="\n")
         print("wrote", path)
